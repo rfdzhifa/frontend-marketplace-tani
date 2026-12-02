@@ -5,50 +5,20 @@ import {
   Lightbulb,
   Package,
   Plus,
+  ShoppingBag,
   Sprout,
   Star,
   Store,
   TrendingUp,
 } from "lucide-react";
+import { Alert } from "../../../components/atoms/Alert";
 import { Button } from "../../../components/atoms/Button";
+import { Skeleton } from "../../../components/atoms/Skeleton";
 import { useAuth } from "../../auth";
+import { formatRupiah } from "../../marketplace";
+import { useSellerDashboardOverview } from "../hooks/useSellerDashboardOverview";
 import { ROLE_LABELS, ROLES } from "../../../constants/roles";
 import { ROUTES } from "../../../constants/routes";
-
-const DASHBOARD_METRICS = [
-  {
-    id: "sales",
-    label: "Total Penjualan Bulan Ini",
-    value: "Rp 0",
-    hint: "Siap mencatat transaksi masuk",
-    icon: TrendingUp,
-    iconBg: "bg-harvest-lime-soft text-harvest-lime",
-  },
-  {
-    id: "pending-orders",
-    label: "Pesanan Menunggu Diproses",
-    value: "0",
-    hint: "Belum ada pesanan tertunda",
-    icon: Clock,
-    iconBg: "bg-harvest-amber-soft text-harvest-amber-ink",
-  },
-  {
-    id: "active-products",
-    label: "Produk Aktif Terdaftar",
-    value: "Katalog Siap",
-    hint: "Kelola stok di menu Produk Saya",
-    icon: Package,
-    iconBg: "bg-info-50 text-info-600",
-  },
-  {
-    id: "rating",
-    label: "Rating Rata-rata Kebun",
-    value: "★ 5.0",
-    hint: "Standar kualitas panen lokal",
-    icon: Star,
-    iconBg: "bg-harvest-coral-soft text-harvest-coral",
-  },
-];
 
 const WEEKLY_HARVEST_TIPS = [
   "Perbarui jumlah stok setiap pagi sebelum jam 08.00 WIB agar pembeli memperoleh ketersediaan panen terbaru.",
@@ -56,13 +26,92 @@ const WEEKLY_HARVEST_TIPS = [
   "Cantumkan satuan berat yang jelas (kg, ikat, atau buah) serta deskripsi singkat waktu petik pada detail produk.",
 ];
 
+function KpiSkeletonGrid() {
+  return (
+    <div
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      aria-busy="true"
+      aria-label="Memuat ringkasan dashboard"
+    >
+      {[1, 2, 3, 4].map((key) => (
+        <div
+          key={key}
+          className="border-border bg-surface shadow-card space-y-3 rounded-2xl border p-6"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-9 w-9 rounded-xl" />
+          </div>
+          <Skeleton className="h-8 w-24" />
+          <Skeleton className="h-3.5 w-40" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function SellerOverviewPage() {
   const { user } = useAuth();
+  const {
+    data: overview,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useSellerDashboardOverview();
+
+  const pendingOrdersCount = overview?.jumlahPesanan?.dibayar ?? 0;
+  const totalOrdersCount = overview?.jumlahPesanan?.total ?? 0;
+  const activeProductsCount = overview?.jumlahProduk ?? 0;
+  const ratingValue = Number(overview?.rataRataRating || 0);
+
+  const metrics = [
+    {
+      id: "sales",
+      label: "Total Pendapatan",
+      value: formatRupiah(overview?.totalPendapatan ?? 0),
+      hint: "Pendapatan bersih (tanpa ongkir)",
+      icon: TrendingUp,
+      iconBg: "bg-harvest-lime-soft text-harvest-lime",
+    },
+    {
+      id: "pending-orders",
+      label: "Pesanan Menunggu Diproses",
+      value: String(pendingOrdersCount),
+      hint:
+        pendingOrdersCount > 0
+          ? `${totalOrdersCount} total pesanan masuk`
+          : "Belum ada pesanan menunggu diproses",
+      icon: Clock,
+      iconBg: "bg-harvest-amber-soft text-harvest-amber-ink",
+      to: ROUTES.SELLER_ORDERS,
+    },
+    {
+      id: "active-products",
+      label: "Produk Aktif Terdaftar",
+      value: String(activeProductsCount),
+      hint: "Kelola stok di menu Produk",
+      icon: Package,
+      iconBg: "bg-info-50 text-info-600",
+    },
+    {
+      id: "rating",
+      label: "Rating Rata-rata Kebun",
+      value:
+        ratingValue > 0 ? `★ ${ratingValue.toFixed(1)}` : "Belum ada rating",
+      hint:
+        ratingValue > 0
+          ? "Berdasarkan ulasan pembeli"
+          : "Menunggu ulasan pertama pembeli",
+      icon: Star,
+      iconBg: "bg-harvest-coral-soft text-harvest-coral",
+    },
+  ];
 
   return (
     <div className="space-y-6">
       {/* Greeting & Verification Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-primary-800 p-6 text-white shadow-card sm:flex sm:items-center sm:justify-between sm:p-8">
+      <div className="bg-primary-800 shadow-card relative overflow-hidden rounded-2xl p-6 text-white sm:flex sm:items-center sm:justify-between sm:p-8">
         <div
           className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-white/10 blur-2xl"
           aria-hidden="true"
@@ -72,9 +121,9 @@ export default function SellerOverviewPage() {
             <h1 className="text-h2 font-bold text-white">
               Halo, {user?.name || "Petani"}
             </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1 text-caption font-semibold text-white backdrop-blur-xs">
+            <span className="text-caption inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1 font-semibold text-white backdrop-blur-xs">
               <span
-                className="h-2 w-2 rounded-full bg-primary-100"
+                className="bg-primary-100 h-2 w-2 rounded-full"
                 aria-hidden="true"
               />
               Mitra Petani Terverifikasi
@@ -95,7 +144,7 @@ export default function SellerOverviewPage() {
         >
           <Button
             variant="secondary"
-            className="gap-2 border-transparent bg-white text-primary-800 hover:bg-primary-50"
+            className="text-primary-800 hover:bg-primary-50 gap-2 border-transparent bg-white"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Tambah Produk Panen
@@ -104,37 +153,68 @@ export default function SellerOverviewPage() {
       </div>
 
       {/* 4 KPI Summary Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {DASHBOARD_METRICS.map((metric) => {
-          const Icon = metric.icon;
-          return (
-            <div
-              key={metric.id}
-              className="rounded-2xl border border-border bg-surface p-6 shadow-card transition-all duration-200 hover:border-primary-600/40"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <p className="text-caption font-semibold text-ink-soft">
-                  {metric.label}
+      {isLoading && <KpiSkeletonGrid />}
+
+      {!isLoading && isError && (
+        <Alert
+          variant="error"
+          title="Gagal memuat ringkasan dashboard"
+          action={
+            <Button variant="secondary" size="sm" onClick={() => refetch()}>
+              Coba lagi
+            </Button>
+          }
+        >
+          {error?.response?.data?.message ||
+            error?.message ||
+            "Terjadi kesalahan saat mengambil data ringkasan penjual."}
+        </Alert>
+      )}
+
+      {!isLoading && !isError && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {metrics.map((metric) => {
+            const Icon = metric.icon;
+            const cardContent = (
+              <div className="border-border bg-surface shadow-card hover:border-primary-600/40 h-full rounded-2xl border p-6 transition-all duration-200">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-caption text-ink-soft font-semibold">
+                    {metric.label}
+                  </p>
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${metric.iconBg}`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <p className="text-h3 text-ink tabular mt-3 font-bold">
+                  {metric.value}
                 </p>
-                <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${metric.iconBg}`}
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <p className="text-caption text-ink-muted mt-1">
+                  {metric.hint}
+                </p>
               </div>
-              <p className="mt-3 text-h3 font-bold text-ink tabular">
-                {metric.value}
-              </p>
-              <p className="mt-1 text-caption text-ink-muted">{metric.hint}</p>
-            </div>
-          );
-        })}
-      </div>
+            );
+
+            return metric.to ? (
+              <Link
+                key={metric.id}
+                to={metric.to}
+                className="focus-visible:ring-primary-600 block rounded-2xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              >
+                {cardContent}
+              </Link>
+            ) : (
+              <div key={metric.id}>{cardContent}</div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Quick Actions Toolbar */}
-      <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">
-        <h2 className="text-h4 font-semibold text-ink">Tindakan Cepat</h2>
-        <p className="mt-1 text-body-sm text-ink-soft">
+      <div className="border-border bg-surface shadow-card rounded-2xl border p-6">
+        <h2 className="text-h4 text-ink font-semibold">Tindakan Cepat</h2>
+        <p className="text-body-sm text-ink-soft mt-1">
           Kelola produk panen, stok harian, dan profil usaha tani Anda dalam
           satu tempat.
         </p>
@@ -150,6 +230,12 @@ export default function SellerOverviewPage() {
             <Button variant="secondary" className="gap-2">
               <Package className="h-4 w-4" aria-hidden="true" />
               Kelola Stok
+            </Button>
+          </Link>
+          <Link to={ROUTES.SELLER_ORDERS}>
+            <Button variant="secondary" className="gap-2">
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+              Pesanan Masuk
             </Button>
           </Link>
           <Link to={ROUTES.SELLER_FARM_PROFILE}>
@@ -168,13 +254,13 @@ export default function SellerOverviewPage() {
       </div>
 
       {/* Weekly Harvest & Sales Tips Card */}
-      <div className="rounded-2xl border border-primary-100 bg-primary-50/70 p-6 shadow-card">
+      <div className="border-primary-100 bg-primary-50/70 shadow-card rounded-2xl border p-6">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white">
+          <span className="bg-primary-600 flex h-9 w-9 items-center justify-center rounded-xl text-white">
             <Lightbulb className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="text-h4 font-semibold text-ink">
+            <h2 className="text-h4 text-ink font-semibold">
               Tips Panen &amp; Penjualan Minggu Ini
             </h2>
             <p className="text-caption text-primary-800">
@@ -187,10 +273,10 @@ export default function SellerOverviewPage() {
           {WEEKLY_HARVEST_TIPS.map((tip, index) => (
             <li
               key={index}
-              className="flex items-start gap-2.5 text-body-sm text-ink-soft"
+              className="text-body-sm text-ink-soft flex items-start gap-2.5"
             >
               <Sprout
-                className="mt-0.5 h-4 w-4 shrink-0 text-primary-600"
+                className="text-primary-600 mt-0.5 h-4 w-4 shrink-0"
                 aria-hidden="true"
               />
               <span>{tip}</span>
