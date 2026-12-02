@@ -11,9 +11,10 @@ export function useRemoveCartItem() {
   return useMutation({
     mutationFn: (itemId) => removeCartItem(itemId),
     onSuccess: (response) => {
-      if (user?.id && response?.data) {
+      if (user?.id && Array.isArray(response?.data?.items)) {
         queryClient.setQueryData([CART_QUERY_KEY, user.id], response.data);
       }
+      queryClient.invalidateQueries({ queryKey: [CART_QUERY_KEY, user?.id] });
       toast.success(response?.message || "Produk berhasil dihapus dari keranjang");
     },
     onError: (error) => {

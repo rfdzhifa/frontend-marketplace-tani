@@ -1,10 +1,15 @@
-import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getBuyerOrderDetail, getBuyerOrders } from "../api/checkout.api";
+import { CART_QUERY_KEY } from "../../cart";
+import {
+  BUYER_ORDERS_QUERY_KEY,
+  BUYER_ORDER_DETAIL_QUERY_KEY,
+} from "../../orders";
 import { ORDER_STATUS } from "../../../constants/orderStatus";
 
 const POLL_INTERVAL_MS = 4000;
-const MAX_AUTO_POLLS = 8;
+const MAX_AUTO_POLLS = 15;
 
 /**
  * Fetch actual order status(es) from backend for payment result verification.
@@ -13,7 +18,9 @@ const MAX_AUTO_POLLS = 8;
  * @param {string} [params.midtransOrderId]
  */
 export function usePaymentResult({ orderIds = [], midtransOrderId } = {}) {
+  const queryClient = useQueryClient();
   const [pollCount, setPollCount] = useState(0);
+  const hasSyncedSettledRef = useRef(false);
   const normalizedIds = orderIds.filter((id) => Number.isInteger(Number(id)) && Number(id) > 0);
 
   const query = useQuery({
@@ -27,7 +34,9 @@ export function usePaymentResult({ orderIds = [], midtransOrderId } = {}) {
       }
 
       const listResponse = await getBuyerOrders({ page: 1, limit: 20 });
-      const orders = listResponse.data?.orders || [];
+      const orders = Array.isArray(listResponse.data)
+        ? listResponse.data
+        : listResponse.data?.orders || [];
 
       if (midtransOrderId) {
         const matched = orders.filter(
@@ -57,20 +66,33 @@ export function usePaymentResult({ orderIds = [], midtransOrderId } = {}) {
   });
 
   useEffect(() => {
-    if (query.isFetching) {
+    const orders = query.data;
+    if (!Array.isArray(orders) || orders.length === 0) {
       return;
     }
-    const orders = query.data;
-    const hasPending =
-      Array.isArray(orders) &&
-      orders.some((order) => order.status === ORDER_STATUS.MENUNGGU_PEMBAYARAN);
-    if (hasPending && pollCount < MAX_AUTO_POLLS) {
-      const timer = setTimeout(() => {
-        setPollCount((prev) => prev + 1);
-      }, POLL_INTERVAL_MS);
-      return () => clearTimeout(timer);
+
+    const hasPending = orders.some(
+      (order) => order.status === ORDER_STATUS.MENUNGGU_PEMBAYARAN,
+    );
+
+    if (hasPending) {
+      hasSyncedSettledRef.current = false;
+      if (!query.isFetching && pollCount < MAX_AUTO_POLLS) {
+        const timer = setTimeout(() => {
+          setPollCount((prev) => prev + 1);
+        }, POLL_INTERVAL_MS);
+        return () => clearTimeout(timer);
+      }
+      return;
     }
-  }, [query.data, query.isFetching, pollCount]);
+
+    if (!hasSyncedSettledRef.current) {
+      hasSyncedSettledRef.current = true;
+      queryClient.invalidateQueries({ queryKey: [BUYER_ORDERS_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [BUYER_ORDER_DETAIL_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [CART_QUERY_KEY] });
+    }
+  }, [query.data, query.isFetching, pollCount, queryClient]);
 
   const handleManualRefresh = () => {
     setPollCount(0);

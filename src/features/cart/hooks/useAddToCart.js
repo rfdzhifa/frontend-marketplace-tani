@@ -11,9 +11,10 @@ export function useAddToCart() {
   return useMutation({
     mutationFn: addCartItem,
     onSuccess: (response) => {
-      if (user?.id && response?.data) {
+      if (user?.id && Array.isArray(response?.data?.items)) {
         queryClient.setQueryData([CART_QUERY_KEY, user.id], response.data);
       }
+      queryClient.invalidateQueries({ queryKey: [CART_QUERY_KEY, user?.id] });
       toast.success(response?.message || "Produk berhasil ditambahkan ke keranjang");
     },
     onError: (error) => {
