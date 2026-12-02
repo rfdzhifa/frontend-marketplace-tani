@@ -35,11 +35,10 @@ export function SellerLayout() {
       disabled: false,
     },
     {
-      to: "/seller/orders",
+      to: ROUTES.SELLER_ORDERS,
       label: "Pesanan",
       icon: ShoppingBag,
-      disabled: true,
-      badge: "Segera hadir",
+      disabled: false,
     },
     {
       to: "/seller/reviews",

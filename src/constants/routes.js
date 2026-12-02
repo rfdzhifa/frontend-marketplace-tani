@@ -16,6 +16,8 @@ export const ROUTES = {
   SELLER_PRODUCTS: "/seller/products",
   SELLER_PRODUCT_NEW: "/seller/products/new",
   SELLER_PRODUCT_EDIT: "/seller/products/:productId/edit",
+  SELLER_ORDERS: "/seller/orders",
+  SELLER_ORDER_DETAIL: "/seller/orders/:orderId",
   SELLER_FARM_PROFILE: "/seller/farm-profile",
   FORBIDDEN: "/forbidden",
 };
@@ -63,4 +65,13 @@ export function getCheckoutResultPath(orderId) {
  */
 export function getOrderDetailPath(orderId) {
   return `/orders/${orderId}`;
+}
+
+/**
+ * Helper to build seller order detail route
+ * @param {number|string} orderId
+ * @returns {string}
+ */
+export function getSellerOrderDetailPath(orderId) {
+  return `/seller/orders/${orderId}`;
 }
