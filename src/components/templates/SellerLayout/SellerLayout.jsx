@@ -41,11 +41,10 @@ export function SellerLayout() {
       disabled: false,
     },
     {
-      to: "/seller/reviews",
+      to: ROUTES.SELLER_REVIEWS,
       label: "Ulasan",
       icon: Star,
-      disabled: true,
-      badge: "Segera hadir",
+      disabled: false,
     },
     {
       to: ROUTES.SELLER_FARM_PROFILE,

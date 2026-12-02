@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { useProduct } from '../hooks/useProduct';
 import { useAuth } from '../../auth';
 import { useAddToCart } from '../../cart';
+import { useProductReviews } from '../../review';
 import { ImageWithFallback } from '../../../components/atoms/ImageWithFallback';
 import { Skeleton } from '../../../components/atoms/Skeleton';
 import { Alert } from '../../../components/atoms/Alert';
@@ -15,8 +17,16 @@ export default function ProductDetailPage() {
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   const addToCartMutation = useAddToCart();
+  const [reviewPage, setReviewPage] = useState(1);
 
   const { data, isLoading, isError, error, refetch } = useProduct(id);
+  const {
+    data: reviewsData,
+    isLoading: isReviewsLoading,
+    isError: isReviewsError,
+    error: reviewsError,
+    refetch: refetchReviews,
+  } = useProductReviews(id, { page: reviewPage, limit: 10 });
 
   const product = data?.data;
   const is404 = error?.response?.status === 404;
@@ -145,6 +155,13 @@ export default function ProductDetailPage() {
           userRole={user?.role}
           onAddToCart={handleAddToCart}
           isAddingToCart={addToCartMutation.isPending}
+          reviews={reviewsData?.reviews}
+          reviewsMeta={reviewsData?.meta}
+          isReviewsLoading={isReviewsLoading}
+          isReviewsError={isReviewsError}
+          reviewsError={reviewsError}
+          onRetryReviews={refetchReviews}
+          onReviewPageChange={setReviewPage}
         />
       </div>
     </div>
