@@ -8,7 +8,16 @@ export function useBuyerOrders({ page = 1, limit = 10, status } = {}) {
     queryKey: [BUYER_ORDERS_QUERY_KEY, { page, limit, status: status || "ALL" }],
     queryFn: async () => {
       const response = await getBuyerOrders({ page, limit, status });
-      return response.data;
+      const orders = Array.isArray(response.data)
+        ? response.data
+        : response.data?.orders || [];
+      const meta = response.meta ||
+        response.data?.meta || {
+          page,
+          totalPages: 1,
+          total: orders.length,
+        };
+      return { orders, meta };
     },
     staleTime: 20000,
   });
