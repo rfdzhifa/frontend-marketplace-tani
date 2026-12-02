@@ -15,6 +15,7 @@ import { PriceTag } from "../../../components/molecules/PriceTag";
 import { QuantityStepper } from "../../../components/molecules/QuantityStepper";
 import { ROLES } from "../../../constants/roles";
 import { getFarmerProfilePath } from "../../../constants/routes";
+import { ProductReviewList } from "../../review";
 import { cn } from "../../../utils/cn";
 
 function getSellerInitials(name = "Petani Lokal") {
@@ -62,6 +63,13 @@ export function ProductDetailInfo({
   userRole = null,
   onAddToCart,
   isAddingToCart = false,
+  reviews = [],
+  reviewsMeta,
+  isReviewsLoading = false,
+  isReviewsError = false,
+  reviewsError,
+  onRetryReviews,
+  onReviewPageChange,
 }) {
   const [quantity, setQuantity] = useState(1);
   const [openGuide, setOpenGuide] = useState("storage");
@@ -264,14 +272,18 @@ export function ProductDetailInfo({
         </div>
       )}
 
-      {/* Reviews Placeholder */}
+      {/* Reviews Section */}
       <div className="border-t border-border pt-6">
         <h2 className="mb-3 text-h4 font-semibold text-ink">Ulasan</h2>
-        {product.reviews && product.reviews.length > 0 ? (
-          <div>{/* Reviews list will be implemented in Review module */}</div>
-        ) : (
-          <p className="text-body-sm text-ink-muted">Belum ada ulasan.</p>
-        )}
+        <ProductReviewList
+          reviews={reviews}
+          meta={reviewsMeta}
+          isLoading={isReviewsLoading}
+          isError={isReviewsError}
+          error={reviewsError}
+          onRetry={onRetryReviews}
+          onPageChange={onReviewPageChange}
+        />
       </div>
     </div>
   );

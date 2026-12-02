@@ -34,6 +34,9 @@ const OrdersPage = lazy(() => import("../features/orders/pages/OrdersPage"));
 const OrderDetailPage = lazy(
   () => import("../features/orders/pages/OrderDetailPage"),
 );
+const ReviewFormPage = lazy(
+  () => import("../features/review/pages/ReviewFormPage"),
+);
 
 // Seller Pages
 const SellerOverviewPage = lazy(
@@ -50,6 +53,9 @@ const SellerOrdersPage = lazy(
 );
 const SellerOrderDetailPage = lazy(
   () => import("../features/seller-orders/pages/SellerOrderDetailPage"),
+);
+const SellerReviewsPage = lazy(
+  () => import("../features/review/pages/SellerReviewsPage"),
 );
 const FarmProfilePage = lazy(
   () => import("../features/farmer-profile/pages/FarmProfilePage"),
@@ -111,6 +117,7 @@ export function AppRouter() {
             />
             <Route path={ROUTES.ORDERS} element={<OrdersPage />} />
             <Route path={ROUTES.ORDER_DETAIL} element={<OrderDetailPage />} />
+            <Route path={ROUTES.ORDER_REVIEW} element={<ReviewFormPage />} />
           </Route>
         </Route>
 
@@ -150,6 +157,10 @@ export function AppRouter() {
             <Route
               path={ROUTES.SELLER_ORDER_DETAIL}
               element={<SellerOrderDetailPage />}
+            />
+            <Route
+              path={ROUTES.SELLER_REVIEWS}
+              element={<SellerReviewsPage />}
             />
             <Route
               path={ROUTES.SELLER_FARM_PROFILE}

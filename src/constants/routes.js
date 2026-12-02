@@ -9,6 +9,7 @@ export const ROUTES = {
   CHECKOUT_RESULT_DETAIL: "/checkout/result/:orderId",
   ORDERS: "/orders",
   ORDER_DETAIL: "/orders/:orderId",
+  ORDER_REVIEW: "/orders/:orderId/review/:productId",
   LOGIN: "/login",
   REGISTER: "/register",
   PROFILE: "/profile",
@@ -18,6 +19,7 @@ export const ROUTES = {
   SELLER_PRODUCT_EDIT: "/seller/products/:productId/edit",
   SELLER_ORDERS: "/seller/orders",
   SELLER_ORDER_DETAIL: "/seller/orders/:orderId",
+  SELLER_REVIEWS: "/seller/reviews",
   SELLER_FARM_PROFILE: "/seller/farm-profile",
   FORBIDDEN: "/forbidden",
 };
@@ -65,6 +67,16 @@ export function getCheckoutResultPath(orderId) {
  */
 export function getOrderDetailPath(orderId) {
   return `/orders/${orderId}`;
+}
+
+/**
+ * Helper to build buyer order item review route
+ * @param {number|string} orderId
+ * @param {number|string} productId
+ * @returns {string}
+ */
+export function getOrderReviewPath(orderId, productId) {
+  return `/orders/${orderId}/review/${productId}`;
 }
 
 /**

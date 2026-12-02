@@ -15,11 +15,16 @@ import { OrderStatusBadge } from "../components/OrderStatusBadge";
 import { OrderStatusTimeline } from "../components/OrderStatusTimeline";
 import { ConfirmOrderDialog } from "../components/ConfirmOrderDialog";
 import { Alert } from "../../../components/atoms/Alert";
+import { Badge } from "../../../components/atoms/Badge";
 import { Button } from "../../../components/atoms/Button";
 import { ImageWithFallback } from "../../../components/atoms/ImageWithFallback";
 import { Skeleton } from "../../../components/atoms/Skeleton";
 import { ORDER_STATUS } from "../../../constants/orderStatus";
-import { getFarmerProfilePath, ROUTES } from "../../../constants/routes";
+import {
+  getFarmerProfilePath,
+  getOrderReviewPath,
+  ROUTES,
+} from "../../../constants/routes";
 import { formatDateTime } from "../../../utils/formatDate";
 import { formatRupiah } from "../../marketplace";
 
@@ -166,30 +171,63 @@ export default function OrderDetailPage() {
                 </div>
 
                 <div className="divide-border divide-y">
-                  {(order.items || []).map((item) => (
-                    <div key={item.id} className="flex items-center gap-4 py-3.5 first:pt-0 last:pb-0">
-                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border bg-media-bg">
-                        <ImageWithFallback
-                          src={item.gambarUrl}
-                          alt={item.nama || "Produk"}
-                          aspectRatio={1}
-                          className="h-full w-full object-cover"
-                        />
+                  {(order.items || []).map((item) => {
+                    const isReviewed = Boolean(
+                      item.review ||
+                        item.isReviewed ||
+                        item.hasReview ||
+                        item.hasReviewed,
+                    );
+                    const canReviewItem =
+                      order.status === ORDER_STATUS.SELESAI && Boolean(item.productId);
+
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex flex-col gap-3 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div className="flex items-center gap-4 min-w-0 flex-1">
+                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border bg-media-bg">
+                            <ImageWithFallback
+                              src={item.gambarUrl}
+                              alt={item.nama || "Produk"}
+                              aspectRatio={1}
+                              className="h-full w-full object-cover"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <p className="text-body-sm font-semibold text-ink line-clamp-2">
+                              {item.nama || "Produk"}
+                            </p>
+                            <p className="text-caption text-ink-muted tabular">
+                              {item.jumlah} {item.satuan || "unit"} ×{" "}
+                              {formatRupiah(item.hargaSatuan)}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-3 sm:justify-end shrink-0">
+                          <p className="text-body-sm font-semibold text-ink tabular">
+                            {formatRupiah(item.subtotal)}
+                          </p>
+
+                          {canReviewItem &&
+                            (isReviewed ? (
+                              <Badge tone="primary">Sudah diulas</Badge>
+                            ) : (
+                              <Link
+                                to={getOrderReviewPath(order.id, item.productId)}
+                                state={{ orderItemId: item.id, product: item }}
+                              >
+                                <Button type="button" variant="secondary" size="sm">
+                                  Beri ulasan
+                                </Button>
+                              </Link>
+                            ))}
+                        </div>
                       </div>
-                      <div className="min-w-0 flex-1 space-y-0.5">
-                        <p className="text-body-sm font-semibold text-ink line-clamp-2">
-                          {item.nama || "Produk"}
-                        </p>
-                        <p className="text-caption text-ink-muted tabular">
-                          {item.jumlah} {item.satuan || "unit"} ×{" "}
-                          {formatRupiah(item.hargaSatuan)}
-                        </p>
-                      </div>
-                      <p className="text-body-sm font-semibold text-ink tabular shrink-0">
-                        {formatRupiah(item.subtotal)}
-                      </p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div className="border-border border-t pt-4 space-y-2 text-body-sm">
