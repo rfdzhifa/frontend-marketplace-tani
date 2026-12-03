@@ -93,6 +93,30 @@ function NotFoundPage() {
   );
 }
 
+function ForbiddenPage() {
+  const { user } = useAuth();
+  const backPath = getRoleHomePath(user?.role);
+
+  return (
+    <div className="bg-canvas flex min-h-screen items-center justify-center px-4">
+      <div className="border-border bg-surface w-full max-w-md rounded-md border p-8 text-center">
+        <p className="text-caption text-danger font-semibold">403</p>
+        <h1 className="text-h3 text-ink mt-2 font-semibold">
+          Akses ditolak
+        </h1>
+        <p className="text-body-sm text-ink-soft mt-2">
+          Anda tidak memiliki izin untuk mengakses halaman ini.
+        </p>
+        <div className="mt-6">
+          <Link to={backPath}>
+            <Button variant="primary">Kembali ke Beranda</Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function AppRouter() {
   return (
     <Suspense fallback={<PageFallback />}>
@@ -132,6 +156,7 @@ export function AppRouter() {
         {/* Protected Routes (Authenticated Users) */}
         <Route element={<ProtectedRoute />}>
           <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+          <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
         </Route>
 
         {/* Seller Routes */}
