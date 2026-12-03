@@ -14,6 +14,7 @@ import {
 import { Button } from "../../atoms/Button";
 import { useAuth } from "../../../features/auth";
 import { CartNavLink } from "../../../features/cart";
+import { NotificationBell } from "../../../features/notifications";
 import { ROLES } from "../../../constants/roles";
 import { ROUTES } from "../../../constants/routes";
 
@@ -127,6 +128,7 @@ export function MainLayout() {
                     <span className="hidden sm:inline">Dashboard Petani</span>
                   </Link>
                 )}
+                <NotificationBell />
                 <Link
                   to={ROUTES.PROFILE}
                   className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 text-body-sm font-medium text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:outline-none"
