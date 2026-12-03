@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "../../atoms/Button";
 import { useAuth } from "../../../features/auth";
+import { NotificationBell } from "../../../features/notifications";
 import { ROUTES } from "../../../constants/routes";
 import { cn } from "../../../utils/cn";
 
@@ -239,13 +240,21 @@ export function SellerLayout() {
             </span>
           </div>
 
-          <Link
-            to={ROUTES.PROFILE}
-            className="text-ink-soft hover:text-ink text-caption flex items-center gap-1.5 font-medium"
-          >
-            <User className="text-primary-600 h-4 w-4" aria-hidden="true" />
-            <span className="max-w-[120px] truncate">{user?.name}</span>
-          </Link>
+          <div className="flex items-center gap-3">
+            <NotificationBell />
+            <Link
+              to={ROUTES.PROFILE}
+              className="text-ink-soft hover:text-ink text-caption flex items-center gap-1.5 font-medium"
+            >
+              <User className="text-primary-600 h-4 w-4" aria-hidden="true" />
+              <span className="max-w-[120px] truncate">{user?.name}</span>
+            </Link>
+          </div>
+        </header>
+
+        {/* Desktop Top Bar */}
+        <header className="border-border bg-surface sticky top-0 z-20 hidden h-16 items-center justify-end gap-3 border-b px-8 lg:flex">
+          <NotificationBell />
         </header>
 
         {/* Page Content */}
