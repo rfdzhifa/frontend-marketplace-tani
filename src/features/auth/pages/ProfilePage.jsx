@@ -3,6 +3,7 @@ import { ArrowLeft, LogOut, Sprout, User } from "lucide-react";
 import { Alert } from "../../../components/atoms/Alert";
 import { Button } from "../../../components/atoms/Button";
 import { ProfileForm } from "../components/ProfileForm";
+import { AddressBookSection } from "../../address";
 import { useAuth } from "../hooks/useAuth";
 import { useProfile } from "../hooks/useProfile";
 import { useUpdateProfile } from "../hooks/useUpdateProfile";
@@ -59,6 +60,7 @@ export default function ProfilePage() {
 
   const profileData = profileQuery.data || user;
   const isSeller = profileData?.role === ROLES.SELLER;
+  const isBuyer = profileData?.role === ROLES.BUYER;
   const homePath = getRoleHomePath(profileData?.role);
 
   const { errorMessage, fieldErrors } = extractApiError(
@@ -102,6 +104,8 @@ export default function ProfilePage() {
               Keluar
             </Button>
           </div>
+
+          {isBuyer && <AddressBookSection />}
         </div>
       </header>
 
@@ -172,6 +176,8 @@ export default function ProfilePage() {
               </>
             )}
           </div>
+
+          {isBuyer && <AddressBookSection />}
         </div>
       </main>
     </div>
