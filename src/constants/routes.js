@@ -12,6 +12,8 @@ export const ROUTES = {
   ORDER_REVIEW: "/orders/:orderId/review/:productId",
   LOGIN: "/login",
   REGISTER: "/register",
+  VERIFY_OTP: "/verify-otp",
+  FORGOT_PASSWORD: "/forgot-password",
   PROFILE: "/profile",
   SELLER_DASHBOARD: "/seller/dashboard",
   SELLER_PRODUCTS: "/seller/products",
@@ -86,4 +88,15 @@ export function getOrderReviewPath(orderId, productId) {
  */
 export function getSellerOrderDetailPath(orderId) {
   return `/seller/orders/${orderId}`;
+}
+
+/**
+ * Helper to build verify OTP route with optional email query param
+ * @param {string} [email]
+ * @returns {string}
+ */
+export function getVerifyOtpPath(email) {
+  return email
+    ? `/verify-otp?email=${encodeURIComponent(email)}`
+    : "/verify-otp";
 }

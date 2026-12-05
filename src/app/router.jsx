@@ -13,6 +13,12 @@ import { ROUTES } from "../constants/routes";
 
 const LoginPage = lazy(() => import("../features/auth/pages/LoginPage"));
 const RegisterPage = lazy(() => import("../features/auth/pages/RegisterPage"));
+const VerifyOtpPage = lazy(
+  () => import("../features/auth/pages/VerifyOtpPage"),
+);
+const ForgotPasswordPage = lazy(
+  () => import("../features/auth/pages/ForgotPasswordPage"),
+);
 const ProfilePage = lazy(() => import("../features/auth/pages/ProfilePage"));
 const MarketplacePage = lazy(
   () => import("../features/marketplace/pages/MarketplacePage"),
@@ -101,9 +107,7 @@ function ForbiddenPage() {
     <div className="bg-canvas flex min-h-screen items-center justify-center px-4">
       <div className="border-border bg-surface w-full max-w-md rounded-md border p-8 text-center">
         <p className="text-caption text-danger font-semibold">403</p>
-        <h1 className="text-h3 text-ink mt-2 font-semibold">
-          Akses ditolak
-        </h1>
+        <h1 className="text-h3 text-ink mt-2 font-semibold">Akses ditolak</h1>
         <p className="text-body-sm text-ink-soft mt-2">
           Anda tidak memiliki izin untuk mengakses halaman ini.
         </p>
@@ -150,6 +154,11 @@ export function AppRouter() {
           <Route element={<AuthLayout />}>
             <Route path={ROUTES.LOGIN} element={<LoginPage />} />
             <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+            <Route path={ROUTES.VERIFY_OTP} element={<VerifyOtpPage />} />
+            <Route
+              path={ROUTES.FORGOT_PASSWORD}
+              element={<ForgotPasswordPage />}
+            />
           </Route>
         </Route>
 

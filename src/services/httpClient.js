@@ -16,7 +16,14 @@ export const httpClient = axios.create({
   },
 });
 
-const PUBLIC_AUTH_PATHS = ["/auth/login", "/auth/register"];
+const PUBLIC_AUTH_PATHS = [
+  "/auth/login",
+  "/auth/register",
+  "/auth/verify-otp",
+  "/auth/resend-otp",
+  "/auth/forgot-password",
+  "/auth/reset-password",
+];
 
 function isPublicAuthRequest(url = "") {
   return PUBLIC_AUTH_PATHS.some((path) => url.includes(path));
