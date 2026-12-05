@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Link, Navigate, Route, Routes } from "react-router";
+import { Link, Route, Routes } from "react-router";
 import { AuthLayout } from "../components/templates/AuthLayout";
 import { MainLayout } from "../components/templates/MainLayout";
 import { SellerLayout } from "../components/templates/SellerLayout";
@@ -20,6 +20,9 @@ const ForgotPasswordPage = lazy(
   () => import("../features/auth/pages/ForgotPasswordPage"),
 );
 const ProfilePage = lazy(() => import("../features/auth/pages/ProfilePage"));
+const LandingPage = lazy(
+  () => import("../features/landing/pages/LandingPage"),
+);
 const MarketplacePage = lazy(
   () => import("../features/marketplace/pages/MarketplacePage"),
 );
@@ -127,7 +130,8 @@ export function AppRouter() {
       <Routes>
         {/* Public Marketplace Routes */}
         <Route element={<MainLayout />}>
-          <Route path={ROUTES.HOME} element={<MarketplacePage />} />
+          <Route path={ROUTES.HOME} element={<LandingPage />} />
+          <Route path={ROUTES.MARKETPLACE} element={<MarketplacePage />} />
           <Route path={ROUTES.PRODUCT_DETAIL} element={<ProductDetailPage />} />
           <Route path={ROUTES.FARMER_PROFILE} element={<FarmerProfilePage />} />
 
@@ -202,12 +206,6 @@ export function AppRouter() {
             />
           </Route>
         </Route>
-
-        {/* Redirects */}
-        <Route
-          path={ROUTES.MARKETPLACE}
-          element={<Navigate to={ROUTES.HOME} replace />}
-        />
 
         {/* 404 */}
         <Route path="*" element={<NotFoundPage />} />

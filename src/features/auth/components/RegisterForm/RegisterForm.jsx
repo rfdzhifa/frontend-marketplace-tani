@@ -18,6 +18,7 @@ export function RegisterForm({
   fieldErrors = [],
   statusCode = null,
   errorMessage = "",
+  defaultRole = ROLES.BUYER,
 }) {
   const {
     register,
@@ -34,7 +35,7 @@ export function RegisterForm({
       email: "",
       phone: "",
       password: "",
-      role: ROLES.BUYER,
+      role: defaultRole,
     },
   });
 
