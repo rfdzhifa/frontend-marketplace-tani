@@ -54,7 +54,7 @@ export function HeroSection({ onCtaClick }) {
 
   return (
     <section
-      aria-label="Selamat datang di PasarTani"
+      aria-label="Selamat datang di Tuai"
       className="relative overflow-hidden rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-10 lg:p-12"
     >
       {/* Subtle architectural dashed vertical lines */}

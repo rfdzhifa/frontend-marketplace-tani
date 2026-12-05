@@ -15,7 +15,7 @@ export function CartEmptyState() {
       </h2>
 
       <p className="text-body-sm text-ink-soft mt-2 mb-6">
-        Temukan berbagai produk hasil panen segar langsung dari petani lokal di PasarTani.
+        Temukan berbagai produk hasil panen segar langsung dari petani lokal di Tuai.
       </p>
 
       <Link to={ROUTES.HOME}>

@@ -117,7 +117,7 @@ export default function OrdersPage() {
             <p className="text-body-sm text-ink-soft mx-auto max-w-md">
               {status
                 ? "Coba pilih filter status lain atau tampilkan semua pesanan Anda."
-                : "Yuk, jelajahi produk segar langsung dari petani lokal di PasarTani!"}
+                : "Yuk, jelajahi produk segar langsung dari petani lokal di Tuai!"}
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3 pt-1">

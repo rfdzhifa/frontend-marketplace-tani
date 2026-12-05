@@ -130,7 +130,7 @@ export default function SellerOverviewPage() {
             </span>
           </div>
           <p className="text-body-sm text-primary-100/90">
-            Selamat datang di panel penjual PasarTani. Anda masuk sebagai{" "}
+            Selamat datang di panel penjual Tuai. Anda masuk sebagai{" "}
             <span className="font-semibold text-white">
               {ROLE_LABELS[user?.role] || ROLES.SELLER}
             </span>
