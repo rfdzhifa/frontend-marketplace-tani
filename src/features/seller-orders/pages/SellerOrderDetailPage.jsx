@@ -20,6 +20,7 @@ import { Skeleton } from "../../../components/atoms/Skeleton";
 import { ORDER_STATUS } from "../../../constants/orderStatus";
 import { ROUTES } from "../../../constants/routes";
 import { formatDateTime } from "../../../utils/formatDate";
+import { resolveOrderAddress, ShippingAddressBlock } from "../../address";
 import { formatRupiah } from "../../marketplace";
 import { OrderStatusBadge, OrderStatusTimeline } from "../../orders";
 
@@ -62,6 +63,7 @@ export default function SellerOrderDetailPage() {
   const canProcess = order?.status === ORDER_STATUS.DIBAYAR;
   const canShip = order?.status === ORDER_STATUS.DIPROSES;
   const isActionPending = processMutation.isPending || shipMutation.isPending;
+  const recipientPhone = resolveOrderAddress(order)?.phone;
 
   const handleConfirmAction = async () => {
     if (!order || !pendingAction) return;
@@ -269,15 +271,21 @@ export default function SellerOrderDetailPage() {
                         <p className="text-ink-soft">{order.buyer.nama}</p>
                       </div>
                     )}
-                    {order.buyer?.noTelepon && (
+                    {recipientPhone && (
                       <div className="text-caption text-ink-soft tabular flex items-center gap-1.5">
                         <Phone
                           className="text-ink-muted h-3.5 w-3.5 shrink-0"
                           aria-hidden="true"
                         />
-                        <span>{order.buyer.noTelepon}</span>
+                        <span>{recipientPhone}</span>
                       </div>
                     )}
+                    <div>
+                      <p className="text-caption text-ink-muted">
+                        Alamat Pengiriman
+                      </p>
+                      <ShippingAddressBlock order={order} />
+                    </div>
                     <div>
                       <p className="text-caption text-ink-muted">
                         Catatan Pembeli

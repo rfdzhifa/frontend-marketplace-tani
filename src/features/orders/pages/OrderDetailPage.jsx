@@ -26,6 +26,7 @@ import {
   ROUTES,
 } from "../../../constants/routes";
 import { formatDateTime } from "../../../utils/formatDate";
+import { resolveOrderAddress, ShippingAddressBlock } from "../../address";
 import { formatRupiah } from "../../marketplace";
 
 function OrderDetailSkeleton() {
@@ -60,6 +61,7 @@ export default function OrderDetailPage() {
 
   const isNotFound = error?.response?.status === 404;
   const canConfirmReceived = order?.status === ORDER_STATUS.DIKIRIM;
+  const recipientPhone = resolveOrderAddress(order)?.phone;
 
   const handleConfirmReceived = async () => {
     try {
@@ -263,6 +265,16 @@ export default function OrderDetailPage() {
                     <div>
                       <p className="text-caption text-ink-muted">Nama Penerima</p>
                       <p className="font-medium text-ink">{order.namaPenerima}</p>
+                    </div>
+                    {recipientPhone && (
+                      <div>
+                        <p className="text-caption text-ink-muted">Nomor Telepon</p>
+                        <p className="text-ink-soft tabular">{recipientPhone}</p>
+                      </div>
+                    )}
+                    <div>
+                      <p className="text-caption text-ink-muted">Alamat Pengiriman</p>
+                      <ShippingAddressBlock order={order} />
                     </div>
                     {order.seller?.lokasi && (
                       <div className="flex items-start gap-1.5 text-caption text-ink-soft">

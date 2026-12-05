@@ -1,8 +1,9 @@
 import { Link } from "react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, MapPin } from "lucide-react";
 import { Button } from "../../../components/atoms/Button";
 import { getSellerOrderDetailPath } from "../../../constants/routes";
 import { formatDate } from "../../../utils/formatDate";
+import { formatShortDestination, resolveOrderAddress } from "../../address";
 import { formatRupiah } from "../../marketplace";
 import { OrderStatusBadge } from "../../orders";
 
@@ -33,6 +34,8 @@ export function SellerOrdersTable({ orders = [] }) {
                 );
                 const buyerName =
                   order.namaPenerima || order.buyer?.nama || "-";
+                const recipientPhone = resolveOrderAddress(order)?.phone;
+                const shortDestination = formatShortDestination(order);
 
                 return (
                   <tr
@@ -47,9 +50,18 @@ export function SellerOrdersTable({ orders = [] }) {
                     </td>
                     <td className="px-5 py-4">
                       <p className="text-ink font-medium">{buyerName}</p>
-                      {order.buyer?.noTelepon && (
+                      {recipientPhone && (
                         <p className="text-caption text-ink-muted tabular">
-                          {order.buyer.noTelepon}
+                          {recipientPhone}
+                        </p>
+                      )}
+                      {shortDestination && (
+                        <p className="text-caption text-ink-soft mt-0.5 flex items-center gap-1">
+                          <MapPin
+                            className="text-ink-muted h-3 w-3 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="line-clamp-1">{shortDestination}</span>
                         </p>
                       )}
                     </td>
@@ -99,6 +111,7 @@ export function SellerOrdersTable({ orders = [] }) {
             (order.items?.length || order.itemsCount || 1) - 1,
           );
           const buyerName = order.namaPenerima || order.buyer?.nama || "-";
+          const shortDestination = formatShortDestination(order);
 
           return (
             <article
@@ -119,6 +132,15 @@ export function SellerOrdersTable({ orders = [] }) {
 
               <div className="text-body-sm space-y-1">
                 <p className="text-ink font-medium">Penerima: {buyerName}</p>
+                {shortDestination && (
+                  <p className="text-caption text-ink-soft flex items-center gap-1.5">
+                    <MapPin
+                      className="text-ink-muted h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{shortDestination}</span>
+                  </p>
+                )}
                 <p className="text-ink-soft line-clamp-1">
                   {firstItem
                     ? firstItem.nama

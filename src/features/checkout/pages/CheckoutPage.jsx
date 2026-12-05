@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
+import { useAddresses } from "../../address";
 import { useAuth } from "../../auth";
 import { useCart } from "../../cart";
 import { CheckoutForm } from "../components/CheckoutForm";
@@ -39,6 +40,7 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { data: cart, isLoading, isError, error, refetch } = useCart();
+  const addressesQuery = useAddresses();
   const checkoutMutation = useCheckout();
   const [pendingPayment, setPendingPayment] = useState(null);
 
@@ -179,6 +181,9 @@ export default function CheckoutPage() {
                   namaPenerima: user?.nama || user?.name || "",
                   noTelepon: user?.noTelepon || user?.phone || "",
                 }}
+                addresses={addressesQuery.data || []}
+                isLoadingAddresses={addressesQuery.isLoading}
+                isAddressesError={addressesQuery.isError}
                 onSubmit={handleCheckoutSubmit}
                 disabled={checkoutMutation.isPending || Boolean(pendingPayment)}
               />
