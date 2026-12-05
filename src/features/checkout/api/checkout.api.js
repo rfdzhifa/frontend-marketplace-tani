@@ -3,9 +3,19 @@ import { httpClient } from "../../../services/httpClient";
 /**
  * Create order(s) from current buyer's cart
  * @param {Object} payload
- * @param {string} payload.namaPenerima
+ * @param {string|number} [payload.addressId] - Saved address ID when using address book
+ * @param {string} [payload.namaPenerima]
  * @param {string} [payload.noTelepon]
- * @param {string} payload.alamatPengiriman
+ * @param {string} [payload.provinsi]
+ * @param {string} [payload.kabupatenKota]
+ * @param {string} [payload.kecamatan]
+ * @param {string} [payload.kelurahan]
+ * @param {string} [payload.rt]
+ * @param {string} [payload.rw]
+ * @param {string} [payload.kodePos]
+ * @param {string} [payload.alamatLengkap]
+ * @param {boolean} [payload.saveAddress]
+ * @param {string} [payload.addressLabel]
  * @param {string} [payload.catatan]
  * @returns {Promise<{ success: boolean, message: string, data: Object }>}
  */

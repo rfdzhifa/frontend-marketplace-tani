@@ -37,4 +37,13 @@ export {
 // Components
 export { AddressBookSection } from "./components/AddressBookSection";
 export { AddressFormDialog } from "./components/AddressFormDialog";
+export { ShippingAddressBlock } from "./components/ShippingAddressBlock";
 export { StructuredAddressFields } from "./components/StructuredAddressFields";
+
+// Utils
+export {
+  formatAddressRegionLine,
+  formatRtRw,
+  formatShortDestination,
+  resolveOrderAddress,
+} from "./utils/formatAddress";

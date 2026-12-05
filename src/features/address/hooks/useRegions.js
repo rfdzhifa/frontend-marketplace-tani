@@ -35,37 +35,43 @@ export function useProvinces(options = {}) {
 }
 
 export function useRegencies(provinceCode, options = {}) {
+  const { enabled = true, ...restOptions } = options;
+
   return useQuery({
     queryKey: ["regions", "regencies", provinceCode || ""],
     queryFn: () => getRegencies(provinceCode),
     select: extractRegionItems,
-    enabled: Boolean(provinceCode) && (options.enabled ?? true),
     staleTime: REGION_STALE_TIME,
     retry: 1,
-    ...options,
+    ...restOptions,
+    enabled: Boolean(provinceCode) && enabled,
   });
 }
 
 export function useDistricts(regencyCode, options = {}) {
+  const { enabled = true, ...restOptions } = options;
+
   return useQuery({
     queryKey: ["regions", "districts", regencyCode || ""],
     queryFn: () => getDistricts(regencyCode),
     select: extractRegionItems,
-    enabled: Boolean(regencyCode) && (options.enabled ?? true),
     staleTime: REGION_STALE_TIME,
     retry: 1,
-    ...options,
+    ...restOptions,
+    enabled: Boolean(regencyCode) && enabled,
   });
 }
 
 export function useVillages(districtCode, options = {}) {
+  const { enabled = true, ...restOptions } = options;
+
   return useQuery({
     queryKey: ["regions", "villages", districtCode || ""],
     queryFn: () => getVillages(districtCode),
     select: extractRegionItems,
-    enabled: Boolean(districtCode) && (options.enabled ?? true),
     staleTime: REGION_STALE_TIME,
     retry: 1,
-    ...options,
+    ...restOptions,
+    enabled: Boolean(districtCode) && enabled,
   });
 }

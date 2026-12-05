@@ -1,9 +1,10 @@
 import { Link } from "react-router";
-import { ChevronRight, Store } from "lucide-react";
+import { ChevronRight, MapPin, Store } from "lucide-react";
 import { Button } from "../../../components/atoms/Button";
 import { ImageWithFallback } from "../../../components/atoms/ImageWithFallback";
 import { getOrderDetailPath } from "../../../constants/routes";
 import { formatDate } from "../../../utils/formatDate";
+import { formatShortDestination } from "../../address";
 import { formatRupiah } from "../../marketplace";
 import { OrderStatusBadge } from "./OrderStatusBadge";
 
@@ -11,6 +12,7 @@ export function OrderCard({ order }) {
   const firstItem = order.items?.[0];
   const extraItemsCount = Math.max(0, (order.items?.length || order.itemsCount || 1) - 1);
   const sellerName = order.seller?.namaUsaha || order.seller?.name || "Petani Lokal";
+  const shortDestination = formatShortDestination(order);
 
   return (
     <article className="border-border bg-surface hover:shadow-hover rounded-2xl border p-4 sm:p-5 transition-shadow duration-150 space-y-4">
@@ -64,6 +66,13 @@ export function OrderCard({ order }) {
                 : `${order.itemsCount || 0} item`}
               {extraItemsCount > 0 && ` · +${extraItemsCount} produk lainnya`}
             </p>
+
+            {shortDestination && (
+              <div className="flex items-center gap-1.5 text-caption text-ink-soft">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-ink-muted" aria-hidden="true" />
+                <span className="truncate">{shortDestination}</span>
+              </div>
+            )}
           </div>
         </div>
 
