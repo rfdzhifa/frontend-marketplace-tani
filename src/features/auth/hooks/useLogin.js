@@ -4,12 +4,19 @@ import { toast } from "sonner";
 import { login as loginApi } from "../api/auth.api";
 import { useAuth } from "./useAuth";
 import { getRoleHomePath, ROLES } from "../../../constants/roles";
+import { getVerifyOtpPath, ROUTES } from "../../../constants/routes";
 
 function isAuthorizedRedirect(path, role) {
   if (!path || typeof path !== "string" || !path.startsWith("/")) {
     return false;
   }
-  if (path.startsWith("//") || path === "/login" || path === "/register") {
+  if (
+    path.startsWith("//") ||
+    path === ROUTES.LOGIN ||
+    path === ROUTES.REGISTER ||
+    path.startsWith(ROUTES.VERIFY_OTP) ||
+    path.startsWith(ROUTES.FORGOT_PASSWORD)
+  ) {
     return false;
   }
   if (path.startsWith("/seller") && role !== ROLES.SELLER) {
@@ -49,6 +56,22 @@ export function useLogin() {
           : getRoleHomePath(user.role);
 
         navigate(targetPath, { replace: true });
+      }
+    },
+    onError: (error, variables) => {
+      const status = error?.response?.status;
+      const code = error?.response?.data?.code;
+      if (status === 403 && code === "EMAIL_NOT_VERIFIED" && variables?.email) {
+        toast.info(
+          error?.response?.data?.message ||
+            "Email belum diverifikasi. Silakan verifikasi email Anda terlebih dahulu.",
+        );
+        navigate(getVerifyOtpPath(variables.email), {
+          state: {
+            email: variables.email,
+            fromLogin: true,
+          },
+        });
       }
     },
   });

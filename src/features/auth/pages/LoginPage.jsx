@@ -7,6 +7,9 @@ function extractApiError(error) {
   }
   const statusCode = error.response?.status || null;
   const data = error.response?.data;
+  if (statusCode === 403 && data?.code === "EMAIL_NOT_VERIFIED") {
+    return { statusCode, errorMessage: "", fieldErrors: [] };
+  }
   const fieldErrors = Array.isArray(data?.errors) ? data.errors : [];
   const errorMessage =
     statusCode === 401

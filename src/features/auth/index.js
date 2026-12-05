@@ -4,3 +4,7 @@ export { useRegister } from "./hooks/useRegister";
 export { useLogin } from "./hooks/useLogin";
 export { useProfile } from "./hooks/useProfile";
 export { useUpdateProfile } from "./hooks/useUpdateProfile";
+export { useVerifyOtp } from "./hooks/useVerifyOtp";
+export { useResendOtp } from "./hooks/useResendOtp";
+export { useForgotPassword } from "./hooks/useForgotPassword";
+export { useResetPassword } from "./hooks/useResetPassword";

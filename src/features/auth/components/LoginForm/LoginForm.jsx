@@ -95,6 +95,15 @@ export function LoginForm({
         {...register("password")}
       />
 
+      <div className="flex justify-end">
+        <Link
+          to={ROUTES.FORGOT_PASSWORD}
+          className="text-body-sm text-primary-600 hover:text-primary-700 font-medium hover:underline focus-visible:underline focus-visible:outline-none"
+        >
+          Lupa password?
+        </Link>
+      </div>
+
       <Button type="submit" isLoading={isLoading} className="w-full">
         Masuk
       </Button>
