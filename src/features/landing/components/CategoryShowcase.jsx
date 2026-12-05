@@ -37,7 +37,7 @@ const CATEGORY_CARDS = [
 
 export function CategoryShowcase() {
   return (
-    <section id="kategori" className="bg-tuai-subtle py-14 sm:py-20">
+    <section id="kategori" className="scroll-mt-24 bg-tuai-subtle py-14 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-3">

@@ -7,7 +7,7 @@ export function PartnerFarmerBand() {
   return (
     <section
       id="mitra-petani"
-      className="bg-tuai-dark-band py-16 text-tuai-on-dark sm:py-24"
+      className="scroll-mt-24 bg-tuai-dark-band py-16 text-tuai-on-dark sm:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         {/* Top Split Header */}

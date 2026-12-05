@@ -80,7 +80,7 @@ export function SplitFaqSection() {
   };
 
   return (
-    <section id="faq" className="bg-tuai-subtle py-14 sm:py-20">
+    <section id="faq" className="scroll-mt-24 bg-tuai-subtle py-14 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Narrative + Photo */}

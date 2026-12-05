@@ -16,7 +16,10 @@ const AVATAR_PREVIEWS = [
 
 export function LandingHero() {
   return (
-    <section id="beranda" className="bg-surface pt-4 pb-14 sm:pt-8 sm:pb-20">
+    <section
+      id="beranda"
+      className="scroll-mt-24 bg-surface pt-4 pb-14 sm:pt-8 sm:pb-20"
+    >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         {/* Top Split Narrative Row */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">

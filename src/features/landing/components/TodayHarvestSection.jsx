@@ -47,7 +47,7 @@ export function TodayHarvestSection({
   const visibleProducts = products.slice(0, 4);
 
   return (
-    <section id="produk" className="bg-surface py-14 sm:py-20">
+    <section id="produk" className="scroll-mt-24 bg-surface py-14 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         {/* Header Row */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

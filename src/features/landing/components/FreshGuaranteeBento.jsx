@@ -31,7 +31,7 @@ export function FreshGuaranteeBento() {
   return (
     <section
       id="cara-kerja"
-      className="border-t border-tuai-border/70 bg-surface py-14 sm:py-20"
+      className="scroll-mt-24 border-t border-tuai-border/70 bg-surface py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
