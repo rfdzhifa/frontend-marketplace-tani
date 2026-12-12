@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Link,
   Outlet,
@@ -8,6 +8,7 @@ import {
 } from "react-router";
 import {
   ArrowUpRight,
+  ChevronDown,
   ClipboardList,
   LayoutDashboard,
   LogOut,
@@ -23,6 +24,7 @@ import { CartNavLink } from "../../../features/cart";
 import { NotificationBell } from "../../../features/notifications";
 import { ROLES } from "../../../constants/roles";
 import { ROUTES } from "../../../constants/routes";
+import { cn } from "../../../utils/cn";
 
 const LANDING_NAV_LINKS = [
   { label: "Beranda", href: "/#beranda" },
@@ -61,6 +63,185 @@ const FOOTER_COLUMNS = [
   },
 ];
 
+function getAuthenticatedFooterColumns(role) {
+  const accountLinks =
+    role === ROLES.SELLER
+      ? [
+          { label: "Dashboard Petani", to: ROUTES.SELLER_DASHBOARD },
+          { label: "Produk Kebun", to: ROUTES.SELLER_PRODUCTS },
+          { label: "Profil Akun", to: ROUTES.PROFILE },
+        ]
+      : [
+          { label: "Keranjang Belanja", to: ROUTES.CART },
+          { label: "Pesanan Saya", to: ROUTES.ORDERS },
+          { label: "Profil Akun", to: ROUTES.PROFILE },
+        ];
+
+  return [
+    {
+      heading: "Belanja",
+      links: [
+        { label: "Semua Produk", to: ROUTES.HOME },
+        { label: "Sayuran Daun", to: `${ROUTES.HOME}?category=sayuran` },
+        { label: "Buah Segar", to: `${ROUTES.HOME}?category=buah` },
+        { label: "Beras Organik", to: `${ROUTES.HOME}?category=beras` },
+      ],
+    },
+    {
+      heading: "Akun & Pesanan",
+      links: accountLinks,
+    },
+    {
+      heading: "Bantuan",
+      links: [
+        { label: "Katalog Lengkap", to: ROUTES.MARKETPLACE },
+        {
+          label: "Hubungi Tim Tuai",
+          href: "mailto:halo@tuai.id",
+          external: true,
+        },
+      ],
+    },
+  ];
+}
+
+function UserAccountMenu({ user, onLogout }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  const roleLabel = user?.role === ROLES.SELLER ? "Petani" : "Pembeli";
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        aria-label="Menu akun"
+        className={cn(
+          "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 focus-visible:outline-none",
+          isOpen && "border-primary-600 bg-primary-50",
+        )}
+      >
+        <User
+          className="h-4 w-4 shrink-0 text-primary-600"
+          aria-hidden="true"
+        />
+        <span className="hidden max-w-[120px] truncate sm:inline">
+          {user?.name || "Akun"}
+        </span>
+        <ChevronDown
+          className={cn(
+            "h-3.5 w-3.5 text-ink-muted transition-transform",
+            isOpen && "rotate-180",
+          )}
+          aria-hidden="true"
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          role="menu"
+          aria-label="Menu pengguna"
+          className="absolute right-0 z-40 mt-2 w-56 rounded-2xl border border-border bg-surface p-1.5 shadow-tuai-hover"
+        >
+          <div className="border-b border-border px-3 py-2">
+            <p className="truncate text-body-sm font-semibold text-ink">
+              {user?.name || "Pengguna"}
+            </p>
+            <p className="text-caption text-ink-muted">{roleLabel}</p>
+          </div>
+
+          <div className="py-1">
+            <Link
+              to={ROUTES.PROFILE}
+              role="menuitem"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-body-sm font-medium text-ink transition-colors hover:bg-canvas"
+            >
+              <User className="h-4 w-4 text-primary-600" aria-hidden="true" />
+              <span>Profil Saya</span>
+            </Link>
+
+            {user?.role === ROLES.BUYER && (
+              <Link
+                to={ROUTES.ORDERS}
+                role="menuitem"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-body-sm font-medium text-ink transition-colors hover:bg-canvas"
+              >
+                <ClipboardList
+                  className="h-4 w-4 text-primary-600"
+                  aria-hidden="true"
+                />
+                <span>Pesanan Saya</span>
+              </Link>
+            )}
+
+            {user?.role === ROLES.SELLER && (
+              <Link
+                to={ROUTES.SELLER_DASHBOARD}
+                role="menuitem"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-body-sm font-medium text-ink transition-colors hover:bg-canvas"
+              >
+                <LayoutDashboard
+                  className="h-4 w-4 text-primary-600"
+                  aria-hidden="true"
+                />
+                <span>Dashboard Petani</span>
+              </Link>
+            )}
+          </div>
+
+          <div className="border-t border-border pt-1">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setIsOpen(false);
+                onLogout();
+              }}
+              className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-body-sm font-medium text-danger transition-colors hover:bg-danger/5"
+            >
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <span>Keluar</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function HeaderSearchBar({ defaultValue = "", onSubmitSearch }) {
   const [query, setQuery] = useState(defaultValue);
 
@@ -69,31 +250,43 @@ function HeaderSearchBar({ defaultValue = "", onSubmitSearch }) {
     onSubmitSearch(query.trim());
   };
 
+  const handleClear = () => {
+    setQuery("");
+    onSubmitSearch("");
+  };
+
   return (
     <form
       onSubmit={handleSubmit}
       role="search"
-      className="mx-6 hidden max-w-md flex-1 md:flex"
+      className="mx-4 hidden max-w-xl flex-1 md:flex"
     >
       <div className="relative flex w-full items-center">
-        <Search
-          className="pointer-events-none absolute left-3.5 h-4 w-4 text-ink-muted"
-          aria-hidden="true"
-        />
+        <button
+          type="submit"
+          aria-label="Cari produk"
+          className="absolute left-3 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:text-primary-600 focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:outline-none"
+        >
+          <Search className="h-4 w-4" aria-hidden="true" />
+        </button>
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari sayur, buah, atau beras organik..."
           aria-label="Cari produk di Tuai"
-          className="h-10 w-full rounded-full border border-border bg-canvas pr-20 pl-10 text-body-sm text-ink placeholder:text-ink-muted transition-colors focus-visible:border-primary-600 focus-visible:bg-surface focus-visible:ring-2 focus-visible:ring-primary-100 focus-visible:outline-none"
+          className="h-10 w-full rounded-full border border-border bg-canvas/80 pr-9 pl-10 text-body-sm text-ink placeholder:text-gray-400 transition-colors focus-visible:border-primary-600 focus-visible:bg-surface focus-visible:ring-2 focus-visible:ring-primary-100 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
-        <button
-          type="submit"
-          className="absolute right-1.5 cursor-pointer rounded-full bg-primary-600 px-3.5 py-1 text-caption font-semibold text-white transition-colors hover:bg-primary-700 focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-1 focus-visible:outline-none"
-        >
-          Cari
-        </button>
+        {query && (
+          <button
+            type="button"
+            onClick={handleClear}
+            aria-label="Hapus kata kunci pencarian"
+            className="absolute right-2.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-media-bg hover:text-ink focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:outline-none"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        )}
       </div>
     </form>
   );
@@ -107,13 +300,18 @@ export function MainLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const urlSearch = searchParams.get("search") || "";
-  const isLandingPage = location.pathname === ROUTES.HOME;
+  const isGuestLandingPage =
+    location.pathname === ROUTES.HOME && !isAuthenticated;
+  const footerColumns = isAuthenticated
+    ? getAuthenticatedFooterColumns(user?.role)
+    : FOOTER_COLUMNS;
 
   const handleHeaderSearch = (keyword) => {
+    const targetPath = isAuthenticated ? ROUTES.HOME : ROUTES.MARKETPLACE;
     if (keyword) {
-      navigate(`${ROUTES.MARKETPLACE}?search=${encodeURIComponent(keyword)}`);
+      navigate(`${targetPath}?search=${encodeURIComponent(keyword)}`);
     } else {
-      navigate(ROUTES.MARKETPLACE);
+      navigate(targetPath);
     }
   };
 
@@ -134,8 +332,8 @@ export function MainLayout() {
             </span>
           </Link>
 
-          {/* Center Navigation: Landing section links on /, Search bar elsewhere */}
-          {isLandingPage ? (
+          {/* Center Navigation: Landing section links on guest /, Search bar elsewhere */}
+          {isGuestLandingPage ? (
             <nav
               aria-label="Navigasi bagian beranda"
               className="hidden items-center gap-6 lg:flex"
@@ -160,26 +358,11 @@ export function MainLayout() {
 
           <nav
             aria-label="Navigasi utama"
-            className="flex shrink-0 items-center gap-2 sm:gap-3"
+            className="flex shrink-0 items-center gap-2 sm:gap-2.5"
           >
             {isAuthenticated ? (
               <>
-                {user?.role === ROLES.BUYER && (
-                  <>
-                    <Link
-                      to={ROUTES.ORDERS}
-                      aria-label="Pesanan Saya"
-                      className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:outline-none sm:px-3.5"
-                    >
-                      <ClipboardList
-                        className="h-4 w-4 shrink-0 text-primary-600"
-                        aria-hidden="true"
-                      />
-                      <span className="hidden sm:inline">Pesanan Saya</span>
-                    </Link>
-                    <CartNavLink />
-                  </>
-                )}
+                {user?.role === ROLES.BUYER && <CartNavLink />}
                 {user?.role === ROLES.SELLER && (
                   <Link
                     to={ROUTES.SELLER_DASHBOARD}
@@ -193,24 +376,9 @@ export function MainLayout() {
                   </Link>
                 )}
                 <NotificationBell />
-                <Link
-                  to={ROUTES.PROFILE}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 text-body-sm font-medium text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:outline-none"
-                >
-                  <User
-                    className="h-4 w-4 text-primary-600"
-                    aria-hidden="true"
-                  />
-                  <span className="max-w-[110px] truncate sm:max-w-[140px]">
-                    {user?.name || "Profil"}
-                  </span>
-                </Link>
-                <Button variant="ghost" size="sm" onClick={logout}>
-                  <LogOut className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">Keluar</span>
-                </Button>
+                <UserAccountMenu user={user} onLogout={logout} />
               </>
-            ) : isLandingPage ? (
+            ) : isGuestLandingPage ? (
               <>
                 <Link
                   to={ROUTES.LOGIN}
@@ -241,7 +409,7 @@ export function MainLayout() {
               </>
             )}
 
-            {isLandingPage && (
+            {isGuestLandingPage && (
               <button
                 type="button"
                 aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
@@ -260,7 +428,7 @@ export function MainLayout() {
         </div>
 
         {/* Mobile Landing Navigation Drawer */}
-        {isLandingPage && mobileMenuOpen && (
+        {isGuestLandingPage && mobileMenuOpen && (
           <div className="mx-auto mt-2 max-w-[1200px] rounded-2xl border border-tuai-border bg-surface p-4 shadow-tuai-hover lg:hidden">
             <nav
               aria-label="Navigasi mobile beranda"
@@ -323,7 +491,7 @@ export function MainLayout() {
 
             {/* 3 Link Columns */}
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
-              {FOOTER_COLUMNS.map((col) => (
+              {footerColumns.map((col) => (
                 <div key={col.heading} className="space-y-3.5">
                   <h3 className="text-body-sm font-semibold text-white">
                     {col.heading}

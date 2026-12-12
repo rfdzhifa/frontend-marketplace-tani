@@ -124,13 +124,23 @@ function ForbiddenPage() {
   );
 }
 
+function HomeRoute() {
+  const { isAuthenticated, isInitializing } = useAuth();
+
+  if (isInitializing) {
+    return <PageFallback />;
+  }
+
+  return isAuthenticated ? <MarketplacePage /> : <LandingPage />;
+}
+
 export function AppRouter() {
   return (
     <Suspense fallback={<PageFallback />}>
       <Routes>
         {/* Public Marketplace Routes */}
         <Route element={<MainLayout />}>
-          <Route path={ROUTES.HOME} element={<LandingPage />} />
+          <Route path={ROUTES.HOME} element={<HomeRoute />} />
           <Route path={ROUTES.MARKETPLACE} element={<MarketplacePage />} />
           <Route path={ROUTES.PRODUCT_DETAIL} element={<ProductDetailPage />} />
           <Route path={ROUTES.FARMER_PROFILE} element={<FarmerProfilePage />} />

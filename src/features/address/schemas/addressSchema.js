@@ -91,20 +91,20 @@ export function buildAddressPayload(values) {
 
   return {
     label: values.label?.trim(),
-    recipientName: values.recipientName?.trim(),
-    phone: values.phone?.trim(),
+    namaPenerima: values.recipientName?.trim(),
+    noTelepon: values.phone?.trim(),
     provinceCode: values.provinceCode?.trim() || null,
-    provinceName: values.provinceName?.trim(),
+    provinsi: values.provinceName?.trim(),
     regencyCode: values.regencyCode?.trim() || null,
-    regencyName: values.regencyName?.trim(),
+    kabupatenKota: values.regencyName?.trim(),
     districtCode: values.districtCode?.trim() || null,
-    districtName: values.districtName?.trim(),
+    kecamatan: values.districtName?.trim(),
     villageCode: values.villageCode?.trim() || null,
-    villageName: values.villageName?.trim(),
+    kelurahan: values.villageName?.trim(),
     rt: hasNoRtRw ? null : values.rt?.trim() || null,
     rw: hasNoRtRw ? null : values.rw?.trim() || null,
-    postalCode: values.postalCode?.trim(),
-    fullAddress: values.fullAddress?.trim(),
+    kodePos: values.postalCode?.trim(),
+    alamatLengkap: values.fullAddress?.trim(),
     isDefault: Boolean(values.isDefault),
   };
 }

@@ -111,14 +111,6 @@ export function HeroSection({ onCtaClick }) {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => handleScroll("bento-section")}
-            className="inline-flex h-13 items-center rounded-full border border-harvest-amber/50 bg-harvest-amber-soft/50 px-6 text-body-sm font-semibold text-harvest-amber-ink transition-colors hover:bg-harvest-amber-soft focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 focus-visible:outline-none cursor-pointer"
-          >
-            Lihat Keunggulan Kebun
-          </button>
         </div>
       </div>
 

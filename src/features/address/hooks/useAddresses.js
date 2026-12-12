@@ -10,18 +10,35 @@ import {
 
 export const ADDRESSES_QUERY_KEY = ["addresses"];
 
+function normalizeAddress(item) {
+  if (!item || typeof item !== "object") {
+    return item;
+  }
+
+  return {
+    ...item,
+    recipientName: item.recipientName ?? item.namaPenerima ?? "",
+    phone: item.phone ?? item.noTelepon ?? "",
+    provinceName: item.provinceName ?? item.provinsi ?? "",
+    regencyName: item.regencyName ?? item.kabupatenKota ?? "",
+    districtName: item.districtName ?? item.kecamatan ?? "",
+    villageName: item.villageName ?? item.kelurahan ?? "",
+    postalCode: item.postalCode ?? item.kodePos ?? "",
+    fullAddress: item.fullAddress ?? item.alamatLengkap ?? "",
+  };
+}
+
 function extractAddressList(response) {
   const payload = response?.data;
-  if (Array.isArray(payload)) {
-    return payload;
-  }
-  if (Array.isArray(payload?.items)) {
-    return payload.items;
-  }
-  if (Array.isArray(payload?.addresses)) {
-    return payload.addresses;
-  }
-  return [];
+  const rawList = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.items)
+      ? payload.items
+      : Array.isArray(payload?.addresses)
+        ? payload.addresses
+        : [];
+
+  return rawList.map(normalizeAddress);
 }
 
 function getErrorMessage(error, fallback) {

@@ -67,10 +67,13 @@ export function AddressBookSection() {
     deleteMutation.isPending ||
     setDefaultMutation.isPending;
 
-  const activeError =
-    createMutation.error?.response?.data?.message ||
-    updateMutation.error?.response?.data?.message ||
-    "";
+  const activeMutationError = createMutation.error || updateMutation.error;
+  const activeError = activeMutationError?.response?.data?.message || "";
+  const activeFieldErrors = Array.isArray(
+    activeMutationError?.response?.data?.errors,
+  )
+    ? activeMutationError.response.data.errors
+    : [];
 
   const handleOpenCreate = () => {
     createMutation.reset();
@@ -211,19 +214,28 @@ export function AddressBookSection() {
                     )}
                   </div>
 
-                  <p className="text-body-sm text-ink font-medium">
-                    {address.recipientName} &bull;{" "}
-                    <span className="text-ink-soft font-normal">
-                      {address.phone}
-                    </span>
-                  </p>
+                  {(address.recipientName || address.phone) && (
+                    <p className="text-body-sm text-ink font-medium">
+                      {address.recipientName}
+                      {address.recipientName && address.phone && " \u2022 "}
+                      {address.phone && (
+                        <span className="text-ink-soft font-normal">
+                          {address.phone}
+                        </span>
+                      )}
+                    </p>
+                  )}
 
-                  <p className="text-body-sm text-ink-soft">
-                    {address.fullAddress}
-                  </p>
-                  <p className="text-caption text-ink-muted">
-                    {formatRegionLine(address)}
-                  </p>
+                  {address.fullAddress && (
+                    <p className="text-body-sm text-ink-soft">
+                      {address.fullAddress}
+                    </p>
+                  )}
+                  {formatRegionLine(address) && (
+                    <p className="text-caption text-ink-muted">
+                      {formatRegionLine(address)}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
@@ -280,6 +292,7 @@ export function AddressBookSection() {
         initialAddress={editingAddress}
         isSubmitting={createMutation.isPending || updateMutation.isPending}
         errorMessage={activeError}
+        fieldErrors={activeFieldErrors}
         onSubmit={handleSubmitForm}
       />
 

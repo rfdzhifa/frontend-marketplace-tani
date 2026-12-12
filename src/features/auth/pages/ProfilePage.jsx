@@ -104,8 +104,6 @@ export default function ProfilePage() {
               Keluar
             </Button>
           </div>
-
-          {isBuyer && <AddressBookSection />}
         </div>
       </header>
 

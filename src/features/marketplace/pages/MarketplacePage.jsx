@@ -5,7 +5,6 @@ import { useProducts } from "../hooks/useProducts";
 import {
   HeroSection,
   CategoryChips,
-  BentoPromoGrid,
   ProductFilterSidebar,
   ActiveFilterChips,
   SearchBar,
@@ -213,9 +212,6 @@ export default function MarketplacePage() {
         onSelectCategory={handleCategoryChange}
       />
 
-      {/* Natrix-Style Asymmetric Photo Bento Highlights */}
-      <BentoPromoGrid onSelectCategory={handleCategoryChange} />
-
       {/* Catalog Section */}
       <section id="catalog-section" className="space-y-6 pt-2">
         {/* Header & Search Controls */}
@@ -238,7 +234,7 @@ export default function MarketplacePage() {
             key={searchQuery}
             defaultValue={searchQuery}
             onSearch={handleSearch}
-            className="w-full sm:max-w-md"
+            className="w-full md:hidden"
           />
         </div>
 
