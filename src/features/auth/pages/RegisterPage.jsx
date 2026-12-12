@@ -1,3 +1,5 @@
+import { useSearchParams } from "react-router";
+import { ROLES } from "../../../constants/roles";
 import { RegisterForm } from "../components/RegisterForm";
 import { useRegister } from "../hooks/useRegister";
 
@@ -18,6 +20,11 @@ function extractApiError(error) {
 }
 
 export default function RegisterPage() {
+  const [searchParams] = useSearchParams();
+  const roleParam = searchParams.get("role")?.toUpperCase();
+  const defaultRole =
+    roleParam === ROLES.SELLER ? ROLES.SELLER : ROLES.BUYER;
+
   const registerMutation = useRegister();
   const { statusCode, errorMessage, fieldErrors } = extractApiError(
     registerMutation.error,
@@ -25,6 +32,7 @@ export default function RegisterPage() {
 
   return (
     <RegisterForm
+      defaultRole={defaultRole}
       onSubmit={(values) => registerMutation.mutate(values)}
       isLoading={registerMutation.isPending}
       statusCode={statusCode}

@@ -85,9 +85,36 @@
   --shadow-card: 0 4px 20px rgba(34, 41, 47, 0.05);
   --shadow-hover: 0 6px 20px rgba(34, 41, 47, 0.08);
   --shadow-overlay: 0 12px 32px rgba(34, 41, 47, 0.14);
+
+  /* Tuai V2 Landing & Buyer Brand Tokens (from tuai.figcraft) */
+  --color-tuai-subtle: #f6f8f5;
+  --color-tuai-sage-tint: #ebf5df;
+  --color-tuai-dark-band: #0b261b;
+  --color-tuai-dark-card: #133627;
+  --color-tuai-ink: #0e1d15;
+  --color-tuai-lime: #c3f565;
+  --color-tuai-forest: #14452f;
+  --color-tuai-text-primary: #0e1a14;
+  --color-tuai-text-secondary: #4b5b52;
+  --color-tuai-text-muted: #6e7d75;
+  --color-tuai-on-dark: #f8faf6;
+  --color-tuai-on-dark-muted: #b4c5ba;
+  --color-tuai-harvest: #d97706;
+  --color-tuai-border: #e5ebe4;
+
+  --font-display:
+    "Inter Tight", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-tuai-card: 0 4px 16px 0 rgba(17, 28, 21, 0.05);
+  --shadow-tuai-hover: 0 14px 32px 0 rgba(17, 28, 21, 0.1);
+  --shadow-tuai-floating: 0 16px 40px 0 rgba(10, 24, 17, 0.16);
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-surface text-body text-ink font-sans antialiased;
   }

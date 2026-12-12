@@ -12,7 +12,7 @@ import {
 } from "../hooks/useRegions";
 
 const SELECT_BASE_CLASSES =
-  "bg-surface text-body text-ink h-11 w-full rounded-sm border px-3.5 transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:border-primary-600 focus-visible:ring-primary-100 focus-visible:ring-2 focus-visible:outline-none";
+  "bg-surface text-body h-11 w-full rounded-sm border px-3.5 transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:border-primary-600 focus-visible:ring-primary-100 focus-visible:ring-2 focus-visible:outline-none";
 
 function RegionSelect({
   id,
@@ -33,6 +33,7 @@ function RegionSelect({
       onChange={onChange}
       className={cn(
         SELECT_BASE_CLASSES,
+        value ? "text-ink" : "text-gray-400",
         hasError
           ? "border-danger-600 focus-visible:border-danger-600 focus-visible:ring-danger-50"
           : "border-border",
@@ -40,9 +41,11 @@ function RegionSelect({
           "bg-canvas text-ink-soft focus-visible:border-border cursor-not-allowed focus-visible:ring-0",
       )}
     >
-      <option value="">{isLoading ? "Memuat..." : placeholder}</option>
+      <option value="" className="text-gray-400">
+        {isLoading ? "Memuat..." : placeholder}
+      </option>
       {options.map((item) => (
-        <option key={item.code} value={item.code}>
+        <option key={item.code} value={item.code} className="text-ink">
           {item.name}
         </option>
       ))}

@@ -79,7 +79,7 @@ export default function ProfilePage() {
               <span className="bg-primary-600 text-surface flex h-9 w-9 items-center justify-center rounded-sm">
                 <Sprout className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="text-h4 text-ink font-semibold">PasarTani</span>
+              <span className="text-h4 text-ink font-semibold">Tuai</span>
             </Link>
             {isSeller && (
               <span className="bg-primary-100 text-caption text-primary-800 rounded-full px-3 py-1 font-semibold">
@@ -104,8 +104,6 @@ export default function ProfilePage() {
               Keluar
             </Button>
           </div>
-
-          {isBuyer && <AddressBookSection />}
         </div>
       </header>
 

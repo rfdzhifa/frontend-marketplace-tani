@@ -58,12 +58,39 @@ function getInitialValues(initialAddress) {
   };
 }
 
+const SERVER_FIELD_MAP = {
+  label: "label",
+  recipientName: "recipientName",
+  namaPenerima: "recipientName",
+  phone: "phone",
+  noTelepon: "phone",
+  provinceCode: "provinceName",
+  provinceName: "provinceName",
+  provinsi: "provinceName",
+  regencyCode: "regencyName",
+  regencyName: "regencyName",
+  kabupatenKota: "regencyName",
+  districtCode: "districtName",
+  districtName: "districtName",
+  kecamatan: "districtName",
+  villageCode: "villageName",
+  villageName: "villageName",
+  kelurahan: "villageName",
+  rt: "rt",
+  rw: "rw",
+  postalCode: "postalCode",
+  kodePos: "postalCode",
+  fullAddress: "fullAddress",
+  alamatLengkap: "fullAddress",
+};
+
 export function AddressFormDialog({
   open,
   onOpenChange,
   initialAddress = null,
   isSubmitting = false,
   errorMessage = "",
+  fieldErrors = [],
   onSubmit,
 }) {
   const isEditMode = Boolean(initialAddress?.id);
@@ -72,6 +99,8 @@ export function AddressFormDialog({
     register,
     handleSubmit,
     setValue,
+    setError,
+    clearErrors,
     watch,
     reset,
     formState: { errors },
@@ -86,9 +115,32 @@ export function AddressFormDialog({
     }
   }, [open, initialAddress, reset]);
 
+  useEffect(() => {
+    if (!Array.isArray(fieldErrors) || fieldErrors.length === 0) {
+      return;
+    }
+
+    fieldErrors.forEach((item) => {
+      if (!item?.field || !item?.message) return;
+      const targetField = SERVER_FIELD_MAP[item.field];
+      if (targetField) {
+        setError(targetField, {
+          type: "server",
+          message: item.message,
+        });
+      }
+    });
+  }, [fieldErrors, setError]);
+
   const handleFormSubmit = (values) => {
+    clearErrors();
     onSubmit?.(buildAddressPayload(values));
   };
+
+  const hasMappedFieldErrors =
+    Array.isArray(fieldErrors) &&
+    fieldErrors.some((item) => item?.field && SERVER_FIELD_MAP[item.field]);
+  const showGeneralAlert = Boolean(errorMessage) && !hasMappedFieldErrors;
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -117,7 +169,7 @@ export function AddressFormDialog({
             </Dialog.Close>
           </div>
 
-          {errorMessage && (
+          {showGeneralAlert && (
             <Alert variant="error" className="mb-4">
               {errorMessage}
             </Alert>

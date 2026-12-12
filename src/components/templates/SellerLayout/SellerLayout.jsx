@@ -72,7 +72,7 @@ export function SellerLayout() {
             </span>
             <div className="flex flex-col">
               <span className="text-h4 text-ink leading-tight font-semibold">
-                PasarTani
+                Tuai
               </span>
               <span className="text-caption text-ink-muted leading-none">
                 Panel Penjual
@@ -235,7 +235,7 @@ export function SellerLayout() {
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
             <span className="text-body-sm text-ink font-semibold">
-              PasarTani Penjual
+              Tuai Penjual
             </span>
           </div>
 

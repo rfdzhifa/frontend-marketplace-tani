@@ -46,7 +46,7 @@ export function BentoPromoGrid({ onSelectCategory, className }) {
   return (
     <section
       id="bento-section"
-      aria-label="Keunggulan PasarTani"
+      aria-label="Keunggulan Tuai"
       className={cn("grid grid-cols-1 gap-5 lg:grid-cols-12", className)}
     >
       {/* Featured Photo Card (Left 7 Columns) */}

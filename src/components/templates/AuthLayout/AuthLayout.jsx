@@ -17,7 +17,7 @@ export function AuthLayout({ children }) {
                 <Sprout className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="text-h4 font-semibold tracking-tight text-ink">
-                PasarTani
+                Tuai
               </span>
             </Link>
           </div>
@@ -30,13 +30,13 @@ export function AuthLayout({ children }) {
 
       {/* Right Side: Agricultural Showcase Panel (Desktop) */}
       <aside
-        aria-label="Keunggulan komunitas petani PasarTani"
+        aria-label="Keunggulan komunitas petani Tuai"
         className="relative hidden overflow-hidden bg-primary-800 p-12 text-surface lg:col-span-6 lg:flex lg:flex-col lg:justify-between xl:col-span-7 xl:p-16"
       >
         {/* Full-bleed Agricultural Background Photography */}
         <img
           src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80"
-          alt="Lahan pertanian subur mitra PasarTani"
+          alt="Lahan pertanian subur mitra Tuai"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           loading="lazy"
         />
@@ -86,7 +86,7 @@ export function AuthLayout({ children }) {
             aria-hidden="true"
           />
           <blockquote className="text-body leading-relaxed text-white">
-            &ldquo;PasarTani membantu hasil panen kami langsung sampai ke dapur
+            &ldquo;Tuai membantu hasil panen kami langsung sampai ke dapur
             pelanggan tanpa potongan perantara.&rdquo;
           </blockquote>
           <div className="mt-4 flex items-center gap-3">

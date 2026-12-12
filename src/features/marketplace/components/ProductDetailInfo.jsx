@@ -249,7 +249,7 @@ export function ProductDetailInfo({
         </FreshnessAccordionItem>
 
         <FreshnessAccordionItem
-          title="Garansi Kesegaran PasarTani"
+          title="Garansi Kesegaran Tuai"
           icon={ShieldCheck}
           isOpen={openGuide === "guarantee"}
           onToggle={() =>
@@ -258,7 +258,7 @@ export function ProductDetailInfo({
         >
           Garansi Kesegaran 24 Jam: Produk dipanen sesuai pesanan langsung dari
           kebun mitra. Apabila ditemukan produk layu atau rusak saat diterima,
-          tim PasarTani siap membantu penggantian atau pengembalian dana penuh.
+          tim Tuai siap membantu penggantian atau pengembalian dana penuh.
         </FreshnessAccordionItem>
       </div>
 
