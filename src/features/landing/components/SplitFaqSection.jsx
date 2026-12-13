@@ -5,65 +5,65 @@ import { cn } from "../../../utils/cn";
 
 const FAQ_TABS = [
   { id: "pembeli", label: "Pembeli" },
-  { id: "pengiriman", label: "Pengiriman" },
-  { id: "mitra", label: "Mitra Petani" },
+  { id: "pesanan", label: "Pesanan" },
+  { id: "mitra", label: "Petani Penjual" },
 ];
 
 const FAQ_ITEMS_BY_TAB = {
   pembeli: [
     {
-      question: "Seberapa segar hasil panen yang dikirim Tuai?",
+      question: "Bagaimana cara berbelanja hasil tani di Tuai?",
       answer:
-        "Semua sayur dan buah dipetik langsung setiap pagi pukul 05.00 WIB oleh petani mitra, disortir kualitasnya, lalu dikirim berpendingin 6°C agar sampai di dapurmu dalam waktu kurang dari 12 jam.",
+        "Kamu bisa langsung menelusuri produk di halaman Marketplace berdasarkan kategori atau pencarian, melihat detail produk dan profil kebun petani, lalu menambahkannya ke keranjang untuk checkout.",
     },
     {
-      question: "Area mana saja yang sudah terjangkau pengiriman hari yang sama?",
+      question: "Apakah harus membuat akun sebelum memesan?",
       answer:
-        "Saat ini layanan pengantaran hari yang sama tersedia untuk wilayah Bandung Raya, Cimahi, dan sebagian Jabodetabek untuk pesanan yang masuk sebelum pukul 21.00 WIB.",
+        "Kamu bisa melihat katalog dan detail produk tanpa login. Untuk menambahkan barang ke keranjang, melakukan checkout, dan memantau pesanan, kamu perlu masuk atau mendaftar akun terlebih dahulu.",
     },
     {
-      question: "Bagaimana jika produk datang dalam kondisi kurang baik?",
+      question: "Bagaimana cara melihat informasi petani penjual?",
       answer:
-        "Kamu dilindungi Garansi Segar 100%. Cukup kirimkan foto produk dalam waktu maksimal 6 jam setelah pesanan diterima, dan tim kami akan langsung mengirimkan pengganti atau mengembalikan dana.",
+        "Di setiap halaman detail produk terdapat tautan menuju profil kebun petani agar kamu bisa mengenal asal kebun dan daftar komoditas lain yang dijual petani tersebut.",
     },
     {
-      question: "Bagaimana cara petani bergabung menjadi mitra Tuai?",
+      question: "Apakah pembeli bisa memberikan ulasan produk?",
       answer:
-        "Petani dapat mendaftar melalui tombol Gabung Mitra Petani dengan memilih peran Penjual, melengkapi profil kebun, lalu tim kurasi kebun kami akan melakukan verifikasi lapangan.",
+        "Bisa. Setelah pesanan berstatus selesai, kamu dapat memberikan rating dan ulasan langsung dari halaman detail pesanan untuk membantu pembeli lain.",
     },
   ],
-  pengiriman: [
+  pesanan: [
     {
-      question: "Berapa batas waktu pemesanan untuk pengiriman besok pagi?",
+      question: "Bagaimana perhitungan ongkos kirim saat checkout?",
       answer:
-        "Pesanan yang dikonfirmasi sebelum pukul 21.00 WIB akan masuk daftar panen subuh pukul 05.00 WIB keesokan harinya dan dikirim pada kloter pagi.",
+        "Ongkos kirim dihitung dan ditampilkan secara transparan pada halaman checkout serta rincian pesanan sebelum kamu menyelesaikan pembayaran.",
     },
     {
-      question: "Mengapa pengiriman menggunakan armada suhu dingin 6°C?",
+      question: "Di mana saya bisa memantau status pesanan saya?",
       answer:
-        "Suhu 6°C memperlambat proses pelayuan alami pada sayuran daun dan menjaga kerenyahan buah tanpa bahan pengawet kimia tambahan.",
+        "Seluruh riwayat dan status pesanan dapat dipantau melalui menu Pesanan Saya di akunmu, mulai dari pesanan diproses hingga selesai.",
     },
     {
-      question: "Apakah ada minimum pembelian untuk mendapatkan ongkir hemat?",
+      question: "Apakah saya bisa menyimpan alamat pengiriman?",
       answer:
-        "Tidak ada minimum order untuk berbelanja di Tuai. Promo gratis ongkir tersedia otomatis untuk pesanan pertama dan paket mingguan tertentu.",
+        "Ya, kamu dapat mengelola alamat pengiriman melalui halaman Profil maupun langsung memilihnya saat melakukan checkout.",
     },
   ],
   mitra: [
     {
-      question: "Apa saja syarat bergabung menjadi mitra kebun Tuai?",
+      question: "Bagaimana cara mendaftar sebagai petani penjual di Tuai?",
       answer:
-        "Memiliki lahan budidaya aktif (perorangan maupun kelompok tani), menerapkan praktik panen bersih sesuai standar kebun mitra, dan siap memenuhi jadwal petik pagi.",
+        "Klik tombol Gabung Mitra Petani atau pilih peran Penjual saat mendaftar akun, lalu lengkapi verifikasi OTP dan data profil kebunmu.",
     },
     {
-      question: "Kapan dana hasil panen dicairkan ke petani mitra?",
+      question: "Fitur apa saja yang tersedia di dashboard penjual?",
       answer:
-        "Dana hasil panen diproses transparan sesuai pesanan yang selesai dan dicairkan ke rekening petani maksimal dalam 24 jam.",
+        "Petani penjual dapat mengelola profil kebun, menambah atau memperbarui produk beserta stok dan harga, memproses pesanan masuk, melihat ulasan pembeli, serta memantau ringkasan pendapatan bersih.",
     },
     {
-      question: "Apakah petani mendapat dukungan kemasan dan pendampingan?",
+      question: "Apakah stok dan harga produk bisa diubah sewaktu-waktu?",
       answer:
-        "Ya, mitra mendapatkan panduan sortir pascapanen, standar pengemasan aman dingin, serta akses langsung ke dashboard manajemen produk dan pesanan.",
+        "Bisa. Penjual memiliki kendali penuh untuk memperbarui harga, stok, deskripsi, maupun ketersediaan produk kapan saja melalui menu Produk Saya.",
     },
   ],
 };

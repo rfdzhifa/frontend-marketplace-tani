@@ -18,17 +18,17 @@ export function PartnerFarmerBand() {
                 className="h-2 w-2 rounded-full bg-tuai-lime"
                 aria-hidden="true"
               />
-              Program Mitra Petani
+              Untuk Petani Penjual
             </span>
             <h2 className="font-display text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-white sm:text-[40px] sm:leading-[46px]">
-              Tumbuh Bersama 450+ Petani Lokal Nusantara
+              Jual Hasil Panen Langsung ke Pembeli
             </h2>
           </div>
 
           <div className="space-y-4 lg:col-span-5">
             <p className="text-body-sm leading-relaxed text-tuai-on-dark-muted sm:text-body">
-              Kami bantu pendampingan pascapanen, pasokan kemasan, dan
-              penyerapan harian dengan pencairan maksimal 24 jam.
+              Kelola profil kebun, daftar komoditas, pesanan masuk, hingga
+              ringkasan pendapatan bersih dari satu dashboard penjual.
             </p>
             <div>
               <Link
@@ -52,22 +52,22 @@ export function PartnerFarmerBand() {
 
           {/* Desktop Top-Right Floating KPI Card */}
           <div className="absolute top-6 right-6 hidden w-[260px] rounded-2xl bg-surface p-5 text-tuai-text-primary shadow-tuai-floating lg:block">
-            <p className="font-display text-[36px] leading-none font-semibold text-tuai-text-primary tabular">
-              +35%
+            <p className="font-display text-h4 font-semibold text-tuai-text-primary">
+              Dashboard Penjual
             </p>
-            <p className="mt-2 text-body-sm leading-snug text-tuai-text-secondary">
-              Rata-rata Kenaikan Pendapatan Petani Mitra
+            <p className="mt-1.5 text-body-sm leading-snug text-tuai-text-secondary">
+              Kelola produk, stok, pesanan masuk, dan ulasan pembeli
             </p>
           </div>
 
           {/* Desktop Bottom-Left Dark Glass Caption */}
           <div className="absolute bottom-6 left-6 hidden max-w-md rounded-2xl border border-white/10 bg-tuai-dark-card/85 p-5 text-white backdrop-blur-md lg:block">
             <p className="text-caption font-semibold text-tuai-lime">
-              Kemitraan Langsung Kebun → Rumah
+              Profil Kebun Terintegrasi
             </p>
             <p className="mt-1.5 text-body-sm leading-relaxed text-tuai-on-dark">
-              Akses pasar langsung, kepastian serapan harian, dan pencairan
-              hasil panen dalam 24 jam.
+              Daftarkan akun penjual, lengkapi informasi kebun, dan tampilkan
+              hasil panenmu langsung di katalog Tuai.
             </p>
           </div>
         </div>
@@ -75,21 +75,21 @@ export function PartnerFarmerBand() {
         {/* Mobile Stacked Cards (Zero Overlap) */}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden">
           <div className="rounded-2xl bg-surface p-4 text-tuai-text-primary">
-            <p className="font-display text-[28px] leading-none font-semibold tabular">
-              +35%
+            <p className="font-display text-body font-semibold">
+              Dashboard Penjual
             </p>
-            <p className="mt-1.5 text-caption text-tuai-text-secondary">
-              Rata-rata Kenaikan Pendapatan Petani Mitra
+            <p className="mt-1 text-caption text-tuai-text-secondary">
+              Kelola produk, stok, pesanan masuk, dan ulasan pembeli
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-tuai-dark-card p-4">
             <p className="text-caption font-semibold text-tuai-lime">
-              Kemitraan Langsung Kebun → Rumah
+              Profil Kebun Terintegrasi
             </p>
             <p className="mt-1 text-caption leading-relaxed text-tuai-on-dark-muted">
-              Akses pasar langsung, kepastian serapan harian, dan pencairan
-              hasil panen dalam 24 jam.
+              Daftarkan akun penjual, lengkapi informasi kebun, dan tampilkan
+              hasil panenmu langsung di katalog Tuai.
             </p>
           </div>
         </div>

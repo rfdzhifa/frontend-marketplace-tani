@@ -10,28 +10,28 @@ import { ROUTES } from "../../../constants/routes";
 
 const CATEGORY_CARDS = [
   {
-    title: "Sayur Hijau",
-    subtitle: "24+ komoditas segar",
+    title: "Sayuran Daun",
+    subtitle: "Bayam, kangkung, sawi & lainnya",
     image: categorySayurHijau,
     to: `${ROUTES.MARKETPLACE}?category=sayuran`,
   },
   {
-    title: "Buah Lokal",
-    subtitle: "18+ buah matang pohon",
+    title: "Buah Segar",
+    subtitle: "Buah lokal pilihan dari kebun",
     image: categoryBuahLokal,
     to: `${ROUTES.MARKETPLACE}?category=buah`,
   },
   {
-    title: "Umbi & Rempah",
-    subtitle: "15+ komoditas umbi",
+    title: "Umbi & Kacang",
+    subtitle: "Kentang, ubi, singkong & kacang",
     image: categoryUmbiRempah,
     to: `${ROUTES.MARKETPLACE}?category=umbi`,
   },
   {
-    title: "Paket Panen",
-    subtitle: "10+ paket mingguan",
+    title: "Beras & Bumbu",
+    subtitle: "Beras organik & bumbu dapur",
     image: categoryPaketPanen,
-    to: ROUTES.MARKETPLACE,
+    to: `${ROUTES.MARKETPLACE}?category=beras`,
   },
 ];
 

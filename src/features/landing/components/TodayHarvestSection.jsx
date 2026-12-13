@@ -11,9 +11,11 @@ import { cn } from "../../../utils/cn";
 
 const HARVEST_FILTERS = [
   { label: "Semua", value: "" },
-  { label: "Sayur Hijau", value: "sayuran" },
-  { label: "Buah Lokal", value: "buah" },
-  { label: "Umbi & Rempah", value: "umbi" },
+  { label: "Sayuran Daun", value: "sayuran" },
+  { label: "Buah Segar", value: "buah" },
+  { label: "Umbi & Kacang", value: "umbi" },
+  { label: "Beras Organik", value: "beras" },
+  { label: "Bumbu Dapur", value: "bumbu" },
 ];
 
 function HarvestCardSkeleton() {
@@ -57,10 +59,10 @@ export function TodayHarvestSection({
                 className="h-2 w-2 rounded-full bg-tuai-forest"
                 aria-hidden="true"
               />
-              Panen Hari Ini
+              Pilihan Hasil Tani
             </span>
             <h2 className="max-w-xl font-display text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-tuai-text-primary sm:text-[40px] sm:leading-[46px]">
-              Dipetik Subuh Tadi, Siap Dikirim Siang Ini
+              Produk Segar Tersedia di Katalog
             </h2>
           </div>
 

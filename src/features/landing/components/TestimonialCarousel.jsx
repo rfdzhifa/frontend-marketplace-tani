@@ -10,34 +10,34 @@ import { cn } from "../../../utils/cn";
 const TESTIMONIALS = [
   {
     name: "Rina Kusuma",
-    role: "Ibu Rumah Tangga · Bandung Utara",
-    badge: "Pembeli Rutin · 42 Pesanan",
+    role: "Pembeli · Bandung Utara",
+    badge: "Pembeli",
     quote:
-      "Sayur bayam dan tomat cerinya selalu datang masih segar berembun. Praktis banget untuk masak keluarga tanpa harus ke pasar subuh.",
+      "Cari sayur dan buah segar jadi lebih mudah. Profil kebun dan informasi stoknya jelas sebelum saya masukkan ke keranjang.",
     image: testimonialRina,
   },
   {
     name: "Pak Dedi Santoso",
-    role: "Petani Mitra · Kebun Lembang",
-    badge: "Mitra Kebun · 2 Tahun",
+    role: "Petani Penjual · Kebun Lembang",
+    badge: "Petani Penjual",
     quote:
-      "Hasil petik subuh langsung terserap habis setiap hari dengan harga adil. Pencairan hasil panen pun masuk di hari yang sama.",
+      "Lewat dashboard penjual, saya bisa atur daftar produk, perbarui stok hasil kebun, dan pantau pesanan masuk dengan lebih rapi.",
     image: testimonialDedi,
   },
   {
     name: "Bu Sari Wulandari",
-    role: "Petani Mitra · Kebun Ciwidey",
-    badge: "Mitra Kebun · 1,5 Tahun",
+    role: "Petani Penjual · Kebun Ciwidey",
+    badge: "Petani Penjual",
     quote:
-      "Pendampingan sortir dan kemasan dari tim Tuai membuat buah dan sayur kebun kami lebih awet saat sampai ke tangan pembeli.",
+      "Pembeli bisa langsung melihat profil kebun kami dan memberi ulasan setelah pesanan selesai, sehingga kepercayaan pembeli ikut terjaga.",
     image: partnerFarmer,
   },
   {
     name: "Hendra Pratama",
-    role: "Pemilik Katering Sehat · Cimahi",
-    badge: "Pembeli Rutin · 28 Pesanan",
+    role: "Pembeli · Cimahi",
+    badge: "Pembeli",
     quote:
-      "Pasokan harian konsisten, suhu kirim terjaga, dan kualitas sayur daunnya selalu seragam. Sangat membantu operasional dapur kami.",
+      "Filter kategorinya membantu banget saat belanja kebutuhan dapur mingguan, mulai dari sayuran daun sampai bumbu dapur.",
     image: testimonialRina,
   },
 ];
@@ -122,14 +122,14 @@ export function TestimonialCarousel() {
               Cerita Mereka
             </span>
             <h2 className="max-w-xl font-display text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-tuai-text-primary sm:text-[40px] sm:leading-[46px]">
-              Dipercaya Ribuan Keluarga &amp; Petani Mitra
+              Pengalaman Pembeli &amp; Petani di Tuai
             </h2>
           </div>
 
           <div className="flex items-center justify-between gap-4 lg:justify-end">
             <p className="max-w-[230px] text-caption leading-relaxed text-tuai-text-secondary">
-              Ulasan pembeli langganan mingguan dan mitra kebun binaan di Jawa
-              Barat.
+              Cerita pengguna yang berbelanja maupun menjual hasil panennya
+              melalui platform Tuai.
             </p>
             <div className="flex shrink-0 items-center gap-2">
               <button

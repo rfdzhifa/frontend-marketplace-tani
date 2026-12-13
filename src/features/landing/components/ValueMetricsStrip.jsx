@@ -1,8 +1,8 @@
 const VALUE_METRICS = [
-  { value: "12.000+", label: "Pesanan Tiba Segar" },
-  { value: "450+", label: "Petani Mitra Terverifikasi" },
-  { value: "99.2%", label: "Tingkat Kesegaran Terjaga" },
-  { value: "< 12 Jam", label: "Dari Kebun ke Dapurmu" },
+  { value: "5 Kategori", label: "Sayur, buah, umbi, beras & bumbu" },
+  { value: "Langsung", label: "Terhubung ke profil kebun petani" },
+  { value: "Transparan", label: "Harga, stok, dan ongkir jelas" },
+  { value: "2 Peran", label: "Belanja atau jual hasil panen" },
 ];
 
 export function ValueMetricsStrip() {
@@ -25,8 +25,8 @@ export function ValueMetricsStrip() {
 
           <div className="lg:col-span-8">
             <h2 className="font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] text-tuai-text-primary sm:text-[36px] sm:leading-[44px]">
-              Memotong 4 rantai tengkulak agar petani untung lebih adil dan
-              keluargamu dapat panen paling segar.
+              Menghubungkan petani lokal langsung dengan pembeli agar hasil
+              panen lebih mudah diakses dan harga tetap transparan.
             </h2>
           </div>
         </div>
