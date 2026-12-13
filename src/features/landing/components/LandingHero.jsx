@@ -29,11 +29,11 @@ export function LandingHero() {
                 className="h-2 w-2 rounded-full bg-tuai-forest"
                 aria-hidden="true"
               />
-              Panen Pagi · Langsung dari Kebun Lokal
+              Marketplace Hasil Tani Lokal
             </span>
 
             <h1 className="font-display text-[36px] leading-[1.08] font-semibold tracking-[-0.03em] text-tuai-text-primary sm:text-[52px] lg:text-[58px] lg:leading-[62px]">
-              Hasil Tuai Segar Langsung dari Petani Lokal
+              Hasil Tani Segar Langsung dari Petani Lokal
             </h1>
           </div>
 
@@ -51,16 +51,16 @@ export function LandingHero() {
                 </span>
               </div>
               <p className="text-body-sm text-tuai-text-secondary">
-                <strong className="font-semibold text-tuai-text-primary tabular">
-                  99.2%
+                <strong className="font-semibold text-tuai-text-primary">
+                  Terhubung Langsung
                 </strong>{" "}
-                Pesanan Tiba Segar
+                dengan Kebun Petani
               </p>
             </div>
 
             <p className="max-w-md text-body text-tuai-text-secondary">
-              Dipetik setiap pagi dari kebun mitra Jawa Barat &amp; Jawa Tengah,
-              dikirim dingin &lt; 12 jam sampai dapurmu.
+              Temukan sayuran, buah, umbi, beras, hingga bumbu dapur dengan
+              harga dan stok transparan langsung dari petani lokal.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -90,50 +90,38 @@ export function LandingHero() {
             className="h-[260px] w-full object-cover sm:h-[400px] lg:h-[520px]"
           />
 
-          {/* Mobile Compact Cold-Chain Pill */}
+          {/* Mobile Compact Pill */}
           <div className="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-tuai-dark-card/90 px-3 py-1.5 text-caption font-medium text-white backdrop-blur-md lg:hidden">
             <span className="h-2 w-2 rounded-full bg-tuai-lime" aria-hidden="true" />
-            <span className="tabular">6°C Cold-Chain</span>
+            <span>Langsung dari Petani</span>
           </div>
 
-          {/* Desktop Top-Right Card: Cold-Chain */}
+          {/* Desktop Top-Right Card: Transparansi Harga */}
           <div className="absolute top-6 right-6 hidden w-[268px] rounded-2xl border border-white/10 bg-tuai-dark-card/85 p-4 text-white shadow-tuai-floating backdrop-blur-md lg:block">
             <div className="flex items-center justify-between text-caption">
-              <span className="text-tuai-on-dark-muted">Suhu Kirim Dingin</span>
-              <span className="font-semibold text-tuai-lime">Cold-Chain</span>
+              <span className="text-tuai-on-dark-muted">Sumber Produk</span>
+              <span className="font-semibold text-tuai-lime">Langsung</span>
             </div>
-            <div className="mt-2 flex items-baseline justify-between">
-              <span className="font-display text-[32px] leading-none font-semibold tabular">
-                6°C
-              </span>
-              <span className="text-caption text-tuai-on-dark-muted">
-                Terjaga Segar
-              </span>
-            </div>
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-              <div className="h-full w-4/5 rounded-full bg-tuai-lime" />
-            </div>
+            <p className="mt-2 font-display text-h4 font-semibold text-white">
+              Kebun ke Pembeli
+            </p>
+            <p className="mt-1 text-caption text-tuai-on-dark-muted">
+              Harga &amp; stok diperbarui langsung oleh penjual petani
+            </p>
           </div>
 
-          {/* Desktop Bottom-Left Card: 48+ Komoditas Aktif */}
+          {/* Desktop Bottom-Left Card: Katalog Hasil Tani */}
           <div className="absolute bottom-6 left-6 hidden w-[268px] rounded-2xl border border-white/10 bg-tuai-dark-card/90 p-5 text-white shadow-tuai-floating backdrop-blur-md lg:block">
             <div className="flex items-center gap-2 text-caption text-tuai-on-dark-muted">
               <span className="h-2 w-2 rounded-full bg-tuai-lime" aria-hidden="true" />
-              <span>Panen Pagi · Lembang</span>
+              <span>Katalog Tuai</span>
             </div>
             <p className="mt-2 font-display text-h4 font-semibold text-white">
-              48+ Komoditas Aktif
+              Sayur, Buah &amp; Pangan
             </p>
-            <p className="mt-0.5 text-caption text-tuai-on-dark-muted">
-              Siap petik pukul 05.00 WIB
+            <p className="mt-1 text-caption text-tuai-on-dark-muted">
+              Pilih kategori sesuai kebutuhan dapurmu
             </p>
-            <div className="mt-3 flex items-center justify-between text-caption">
-              <span className="text-tuai-on-dark-muted">Indeks Segar</span>
-              <span className="font-semibold text-tuai-lime tabular">98%</span>
-            </div>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-              <div className="h-full w-[96%] rounded-full bg-tuai-lime" />
-            </div>
             <Link
               to={ROUTES.MARKETPLACE}
               className="mt-4 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-surface text-caption font-semibold text-tuai-ink transition-colors hover:bg-tuai-lime"
@@ -143,19 +131,13 @@ export function LandingHero() {
             </Link>
           </div>
 
-          {/* Desktop Bottom-Right Card: 4.9 Pembeli Puas */}
+          {/* Desktop Bottom-Right Card: Profil Kebun Terbuka */}
           <div className="absolute right-6 bottom-6 hidden w-[240px] rounded-2xl bg-surface p-5 shadow-tuai-floating lg:block">
-            <div className="flex items-center gap-2">
-              <span className="font-display text-[32px] leading-none font-semibold text-tuai-text-primary tabular">
-                4.9
-              </span>
-              <Star
-                className="h-5 w-5 fill-tuai-harvest text-tuai-harvest"
-                aria-hidden="true"
-              />
-            </div>
-            <p className="mt-1 text-caption font-medium text-tuai-text-secondary">
-              Pembeli Puas
+            <p className="font-display text-h4 font-semibold text-tuai-text-primary">
+              Profil Kebun Jelas
+            </p>
+            <p className="mt-1 text-caption text-tuai-text-secondary">
+              Kenali petani asal produk sebelum membeli
             </p>
             <div className="mt-3 flex items-center justify-between">
               <div className="flex -space-x-2">
@@ -168,22 +150,22 @@ export function LandingHero() {
                   />
                 ))}
               </div>
-              <span className="text-body-sm font-semibold text-tuai-text-primary tabular">
-                12rb+
+              <span className="text-caption font-semibold text-tuai-forest">
+                5 Kategori
               </span>
             </div>
           </div>
         </div>
 
-        {/* Mobile Stacked KPI Cards (Zero Overlap) */}
+        {/* Mobile Stacked Cards (Zero Overlap) */}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden">
           <div className="flex items-center justify-between rounded-2xl bg-tuai-dark-card p-4 text-white">
             <div>
               <p className="text-caption text-tuai-on-dark-muted">
-                Panen Pagi · Lembang
+                Katalog Tuai
               </p>
               <p className="mt-0.5 font-display text-body font-semibold">
-                48+ Komoditas Aktif
+                Sayur, Buah &amp; Pangan
               </p>
             </div>
             <Link
@@ -197,17 +179,11 @@ export function LandingHero() {
 
           <div className="flex items-center justify-between rounded-2xl border border-tuai-border bg-surface p-4 shadow-tuai-card">
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-display text-h3 font-semibold text-tuai-text-primary tabular">
-                  4.9
-                </span>
-                <Star
-                  className="h-4 w-4 fill-tuai-harvest text-tuai-harvest"
-                  aria-hidden="true"
-                />
-              </div>
+              <p className="font-display text-body font-semibold text-tuai-text-primary">
+                Profil Kebun Jelas
+              </p>
               <p className="text-caption text-tuai-text-secondary">
-                12rb+ Pembeli Puas
+                Langsung dari petani lokal
               </p>
             </div>
             <div className="flex -space-x-2">

@@ -1,29 +1,29 @@
-import { ArrowUpRight, Scale, ShieldCheck, Snowflake, Sprout } from "lucide-react";
+import { ArrowUpRight, ClipboardList, MessageSquareQuote, Store, Tag } from "lucide-react";
 
 const GUARANTEE_CARDS = [
   {
-    icon: Sprout,
-    title: "Dipetik Pagi Hari",
+    icon: Store,
+    title: "Profil Kebun Jelas",
     description:
-      "Pesanan masuk malam, petani memetik pukul 05.00 WIB sesuai order harian.",
+      "Lihat informasi petani dan asal kebun langsung di setiap halaman produk sebelum membeli.",
   },
   {
-    icon: Snowflake,
-    title: "Kirim Dingin 6°C",
+    icon: Tag,
+    title: "Stok & Harga Transparan",
     description:
-      "Armada berpendingin menjaga kerenyahan sayur & buah tanpa pengawet tambahan.",
+      "Harga per satuan dan ketersediaan stok diperbarui langsung oleh petani penjual.",
   },
   {
-    icon: Scale,
-    title: "Harga Adil Petani",
+    icon: ClipboardList,
+    title: "Checkout & Pantau Pesanan",
     description:
-      "Petani menerima hingga 78% nilai jual tanpa potongan rantai tengkulak panjang.",
+      "Atur alamat pengiriman, lihat rincian ongkir, dan pantau status pesanan dari akunmu.",
   },
   {
-    icon: ShieldCheck,
-    title: "Garansi Segar 100%",
+    icon: MessageSquareQuote,
+    title: "Ulasan Pembeli Asli",
     description:
-      "Kurang segar saat tiba? Kirim foto dalam 6 jam, langsung kami ganti baru.",
+      "Pembeli dapat memberikan rating dan ulasan setelah pesanan selesai diterima.",
   },
 ];
 
@@ -42,17 +42,17 @@ export function FreshGuaranteeBento() {
                 className="h-2 w-2 rounded-full bg-tuai-forest"
                 aria-hidden="true"
               />
-              Jaminan Tuai
+              Cara Kerja Tuai
             </span>
 
             <h2 className="font-display text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-tuai-text-primary sm:text-[40px] sm:leading-[46px]">
-              Dari Tanah Subur ke Meja Makan dalam 12 Jam
+              Belanja Hasil Tani Lebih Jelas dari Kebun ke Dapur
             </h2>
 
             <p className="text-body text-tuai-text-secondary">
-              Setiap pesanan dipetik sesuai antrean subuh, melewati sortir ketat
-              di kebun, dan dikirim lewat armada berpendingin 6°C agar
-              kesegarannya terjaga sampai pintu rumahmu.
+              Telusuri hasil tani berdasarkan kategori, kenali profil kebun
+              petani, lalu selesaikan checkout dengan rincian harga dan status
+              pesanan yang transparan.
             </p>
 
             <div className="pt-1">

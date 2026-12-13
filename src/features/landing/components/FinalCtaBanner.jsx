@@ -3,9 +3,9 @@ import { ArrowUpRight, Star } from "lucide-react";
 import { ROUTES } from "../../../constants/routes";
 
 const MICRO_TRUST_ITEMS = [
-  "Kirim Dingin 6°C",
-  "Tanpa Minimum Order",
-  "Garansi Ganti 6 Jam",
+  "Langsung dari Petani",
+  "Profil Kebun Terbuka",
+  "Pantau Status Pesanan",
 ];
 
 export function FinalCtaBanner() {
@@ -31,16 +31,16 @@ export function FinalCtaBanner() {
                   className="h-2 w-2 rounded-full bg-tuai-lime"
                   aria-hidden="true"
                 />
-                Mulai Hari Ini · Panen Besok Pagi
+                Mulai di Tuai
               </span>
 
               <h2 className="font-display text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-white sm:text-[40px] sm:leading-[46px]">
-                Siap Rasakan Segarnya Hasil Tuai Pagi Ini?
+                Siap Jelajahi Hasil Tani Lokal di Tuai?
               </h2>
 
               <p className="max-w-lg text-body-sm leading-relaxed text-tuai-on-dark-muted sm:text-body">
-                Pesan sebelum pukul 21.00 WIB agar petani mitra memetik pesananmu
-                pukul 05.00 pagi dan tiba dingin di dapurmu.
+                Telusuri sayuran, buah, umbi, beras, hingga bumbu dapur langsung
+                dari kebun petani, atau daftarkan kebunmu sebagai penjual.
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -75,7 +75,7 @@ export function FinalCtaBanner() {
 
             {/* Right Hybrid Layered Bento Stack */}
             <div className="space-y-4 lg:col-span-5">
-              {/* Dark Glass Schedule Card */}
+              {/* Dark Glass Buyer Flow Card */}
               <div className="rounded-2xl border border-white/10 bg-tuai-dark-card/85 p-5 backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2 text-caption">
                   <span className="inline-flex items-center gap-2 font-medium text-tuai-on-dark">
@@ -83,66 +83,54 @@ export function FinalCtaBanner() {
                       className="h-2 w-2 rounded-full bg-tuai-lime"
                       aria-hidden="true"
                     />
-                    Jadwal Petik Besok · Lembang &amp; Ciwidey
+                    Alur Belanja Pembeli
                   </span>
                   <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-tuai-on-dark-muted">
-                    Suhu 6°C
+                    Marketplace
                   </span>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-4">
                   <div>
-                    <p className="font-display text-[22px] font-semibold text-white tabular sm:text-[26px]">
-                      05.00 WIB
+                    <p className="font-display text-[20px] font-semibold text-white sm:text-[22px]">
+                      Pilih Produk
                     </p>
                     <p className="text-caption text-tuai-on-dark-muted">
-                      Mulai Petik di Kebun
+                      Filter kategori &amp; cek kebun
                     </p>
                   </div>
                   <div>
-                    <p className="font-display text-[22px] font-semibold text-tuai-lime tabular sm:text-[26px]">
-                      &lt; 12 Jam
+                    <p className="font-display text-[20px] font-semibold text-tuai-lime sm:text-[22px]">
+                      Checkout Jelas
                     </p>
                     <p className="text-caption text-tuai-on-dark-muted">
-                      Tiba di Pintu Rumah
+                      Pantau status &amp; beri ulasan
                     </p>
                   </div>
-                </div>
-
-                <div className="mt-4">
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-                    <div className="h-full w-4/5 rounded-full bg-tuai-lime" />
-                  </div>
-                  <p className="mt-2 text-[11px] text-tuai-on-dark-muted">
-                    Slot panen besok tersisa 18 kuota pengiriman pagi
-                  </p>
                 </div>
               </div>
 
-              {/* Crisp White Guarantee Card */}
+              {/* Crisp White Seller Info Card */}
               <div className="rounded-2xl bg-surface p-5 text-tuai-text-primary shadow-tuai-floating">
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-full bg-tuai-sage-tint px-3 py-1 text-[11px] font-semibold text-tuai-forest">
-                    Promo Order Pertama
+                    Untuk Petani Penjual
                   </span>
-                  <div className="flex items-center gap-1 text-caption font-semibold text-tuai-text-primary tabular">
-                    <span>4.9</span>
+                  <div className="flex items-center gap-1 text-caption font-semibold text-tuai-text-primary">
                     <Star
                       className="h-3.5 w-3.5 fill-tuai-harvest text-tuai-harvest"
                       aria-hidden="true"
                     />
-                    <span className="font-normal text-tuai-text-muted">
-                      (12rb+)
-                    </span>
+                    <span>Dashboard Kebun</span>
                   </div>
                 </div>
 
                 <h3 className="mt-3 font-display text-body font-semibold text-tuai-text-primary">
-                  Gratis Ongkir Cold-Chain &amp; Garansi Segar 100%
+                  Kelola Katalog, Pesanan &amp; Profil Kebun
                 </h3>
                 <p className="mt-1 text-caption leading-relaxed text-tuai-text-secondary">
-                  Kurang segar saat tiba? Kirim foto dalam 6 jam, langsung kami
-                  ganti baru tanpa ribet.
+                  Daftar sebagai penjual, perbarui stok hasil panen kapan saja,
+                  dan pantau pesanan masuk dalam satu tempat.
                 </p>
               </div>
             </div>

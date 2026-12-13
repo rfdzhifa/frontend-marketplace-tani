@@ -1,3 +1,4 @@
+import authShowcase from "./auth-showcase.webp";
 import categoryBuahLokal from "./category-buah-lokal.webp";
 import categoryPaketPanen from "./category-paket-panen.webp";
 import categorySayurHijau from "./category-sayur-hijau.webp";
@@ -9,6 +10,7 @@ import testimonialDedi from "./testimonial-dedi.webp";
 import testimonialRina from "./testimonial-rina.webp";
 
 export {
+  authShowcase,
   categoryBuahLokal,
   categoryPaketPanen,
   categorySayurHijau,
