@@ -32,7 +32,7 @@ export function AuthLayout({ children }) {
       {/* Right Side: Agricultural Showcase Panel (Desktop) */}
       <aside
         aria-label="Keunggulan komunitas petani Tuai"
-        className="relative hidden overflow-hidden bg-primary-800 p-12 text-surface lg:col-span-6 lg:flex lg:flex-col lg:justify-between xl:col-span-7 xl:p-16"
+        className="relative hidden overflow-hidden bg-primary-800 p-10 text-surface lg:sticky lg:top-0 lg:col-span-6 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:gap-6 xl:col-span-7 xl:px-16 xl:py-12"
       >
         {/* Full-bleed Agricultural Background Photography */}
         <img
@@ -53,8 +53,8 @@ export function AuthLayout({ children }) {
           </div>
         </div>
 
-        {/* Center Visual Headline & Fresh Harvest Highlights */}
-        <div className="relative z-10 max-w-xl space-y-6">
+        {/* Center Visual Headline, Highlights & Testimonial */}
+        <div className="relative z-10 max-w-xl space-y-5">
           <h2 className="text-h1 font-bold leading-tight tracking-tight text-white">
             Dari Lahan Subur Nusantara, Langsung ke Dapur Anda.
           </h2>
@@ -63,46 +63,48 @@ export function AuthLayout({ children }) {
             kesejahteraan petani lokal Indonesia secara berkelanjutan.
           </p>
 
-          <div className="grid grid-cols-2 gap-4 pt-2">
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xs">
-              <p className="text-h3 font-bold text-white">Langsung</p>
-              <p className="mt-1 text-body-sm text-primary-100">
-                Terhubung ke profil kebun petani lokal
-              </p>
+          <div className="flex flex-col gap-4 pt-2">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xs">
+                <p className="text-h3 font-bold text-white">Langsung</p>
+                <p className="mt-1 text-body-sm text-primary-100">
+                  Terhubung ke profil kebun petani lokal
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xs">
+                <p className="text-h3 font-bold text-white">Transparan</p>
+                <p className="mt-1 text-body-sm text-primary-100">
+                  Harga, stok, dan status pesanan jelas
+                </p>
+              </div>
             </div>
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xs">
-              <p className="text-h3 font-bold text-white">Transparan</p>
-              <p className="mt-1 text-body-sm text-primary-100">
-                Harga, stok, dan status pesanan jelas
-              </p>
-            </div>
-          </div>
-        </div>
 
-        {/* Bottom Farmer Partner Testimonial Card */}
-        <div className="relative z-10 max-w-xl rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-xs">
-          <Quote
-            className="mb-3 h-6 w-6 text-primary-100/80"
-            aria-hidden="true"
-          />
-          <blockquote className="text-body leading-relaxed text-white">
-            &ldquo;Tuai membantu hasil panen kami langsung sampai ke dapur
-            pelanggan tanpa potongan perantara.&rdquo;
-          </blockquote>
-          <div className="mt-4 flex items-center gap-3">
-            <div
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-body-sm font-semibold text-white ring-1 ring-white/25"
-              aria-hidden="true"
-            >
-              BS
-            </div>
-            <div>
-              <p className="text-body-sm font-semibold text-white">
-                Pak Budi Santoso
-              </p>
-              <p className="text-caption text-primary-100/90">
-                Petani Sayur Organik • Lembang, Jawa Barat
-              </p>
+            {/* Farmer Partner Testimonial Card */}
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-xs">
+              <Quote
+                className="mb-3 h-6 w-6 text-primary-100/80"
+                aria-hidden="true"
+              />
+              <blockquote className="text-body leading-relaxed text-white">
+                &ldquo;Tuai membantu hasil panen kami langsung sampai ke dapur
+                pelanggan tanpa potongan perantara.&rdquo;
+              </blockquote>
+              <div className="mt-4 flex items-center gap-3">
+                <div
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-body-sm font-semibold text-white ring-1 ring-white/25"
+                  aria-hidden="true"
+                >
+                  BS
+                </div>
+                <div>
+                  <p className="text-body-sm font-semibold text-white">
+                    Pak Budi Santoso
+                  </p>
+                  <p className="text-caption text-primary-100/90">
+                    Petani Sayur Organik • Lembang, Jawa Barat
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
